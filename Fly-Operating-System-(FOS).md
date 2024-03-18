@@ -1,4 +1,4 @@
-### General Information
+# General Information
 Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based MCU-controlled robotic systems. Current version features support for ARM Cortex-M4 and Cortex-M7 cores.
 
 ### OS features:
