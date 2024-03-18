@@ -6,3 +6,19 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 - To switch context to thread it is needed to call OS function in Main loop;
 - If thread yeld, contect swithes to Main loop again, so there is no any Main loop lock;
 - It is easy to include FOS into large and difficult project without drastically changing in it;
+
+### Support information
+###### FOS supports follow MCU cores:
+- ARM Cortex-M4 with FPU;
+- ARM Cortex-M7 with FPU;
+
+###### FOS supports follow compillers:
+- IAR ARM v8.22.1.15700 (with maximum speed optimization exept "Common subexpression elimination" and "Instruction scheduling");
+- GCC v7-2018-q2-update (with no optimization);
+
+
+### Test information
+OS has been tested with follow MCUs:
+- STM32H743ZIT6 at NUCLEO-H743ZI board;
+- STM32F722RET6 at custom board;
+- STM32F401CCU6 at BlackPill board;
