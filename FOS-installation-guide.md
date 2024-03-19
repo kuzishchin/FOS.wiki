@@ -27,21 +27,21 @@
 ## Copying source files
 - copy libs into the root project folder from https://github.com/kuzishchin/FosSupportLibs.git
 - copy FOS into the root project folder fropm https://github.com/kuzishchin/FOS.git
-- create 'Initialization' folder in the root project folder
-- copy 'Platform' foldef into 'Initialization' folder from 'FosSupportLibs/Teplates'
+- create `Initialization` folder in the root project folder
+- copy `Platform` foldef into `Initialization` folder from `FosSupportLibs/Teplates`
 
 ## Adjusting platfom and compiller depended functions
-There are two files in the 'Initialization/Platform' folder:
+There are two files in the `Initialization/Platform` folder:
 - compiler_macros.h contains template of compiler dependent macroses. Redefine them if you need.
 - user_sl_platform.c contains template of platfomr depended functions. Redefine them.
 
 ## OS setup
-There is 'fos_conf.h' file in the 'FOS\src' folder. This file contains all OS configurations.
-- comment '#define FOS_USE_FATFS' line if you do not have FatFs driver. See more information below.
-- adjust heap size for threads in the define 'FOS_THREADS_HEAP_SIZE'. Rrecomended minimus size is 0x4000. See more information below.
+There is `fos_conf.h` file in the `FOS\src` folder. This file contains all OS configurations.
+- comment `#define FOS_USE_FATFS` line if you do not have FatFs driver. See more information below.
+- adjust heap size for threads in the define `FOS_THREADS_HEAP_SIZE`. Rrecomended minimus size is 0x4000. See more information below.
 
 ## Compiller setup
 ### Include to the project next source locations:
-- 'FosSupportLibs/src'
-- 'Initialization'
-- 'FOS/src'
+- `FosSupportLibs/src`
+- `Initialization`
+- `FOS/src`
