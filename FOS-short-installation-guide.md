@@ -45,3 +45,30 @@ There is `fos_conf.h` file in the `FOS\src` folder. This file contains all OS co
 - `FosSupportLibs/src`
 - `Initialization`
 - `FOS/src`
+
+## To run OS
+- Add `fos_run.h` into `main.c`
+```
+#include "Run/fos_run.h"
+```
+- Define user function which is called by timer IRQ handler and place `RUN_FOS_TimHandler()` into it
+- Call `RUN_FOS_ACTIVATE_PSP_MACRO` in the very beginning of the 'main'
+```
+int main(void)
+{
+ RUN_FOS_ACTIVATE_PSP_MACRO
+
+...
+```
+- Call `RUN_FOS_InitAndRun()` before entering the main loop and `RUN_FOS_MainLoopProc()` in the main loop
+```
+...
+  RUN_FOS_InitAndRun();
+
+  while (1)
+  {
+	  RUN_FOS_MainLoopProc();
+...
+  }
+...
+```
