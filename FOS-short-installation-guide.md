@@ -72,3 +72,33 @@ int main(void)
   }
 ...
 ```
+
+## Creating user thread
+Define user thread with signature `void AnyThreadName()` in `main.c` or other appropriate place
+To terminate thread you just leave the thread infinity loop
+```
+void User_Thread()
+{
+   uint8_t exit = 1;   // exit flag
+
+	while(exit)
+	{
+		AnyUserFunction();
+		API_FOS_Sleep(1000); // user defined sleeping time in ms
+	}
+}
+```
+
+## Start user thread befor starting OS
+- Redefine `USER_FOS_InitAndRun()` in `main.c`
+- In that function call `API_FOS_CreateThreadDef` and `API_FOS_RunDesc` to create user thread
+```
+void USER_FOS_InitAndRun()
+{
+  user_desc_t thr = API_FOS_CreateThreadDef("ThreadName\0", User_Thread, 4);
+  API_FOS_RunDesc(thr);
+}
+```
+
+## Start user thread after staring OS
+- Call `API_FOS_CreateThreadDef` and `API_FOS_RunDesc` in any user thread
