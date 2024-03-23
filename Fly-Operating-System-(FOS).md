@@ -19,6 +19,7 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 
 # Test information
 OS has been tested with follow MCUs:
+- STM32H745ZIT6 dual core at NUCLEO-H745ZI board (two separeted FOS at M7 and M4 cores);
 - STM32H743ZIT6 at NUCLEO-H743ZI board;
 - STM32F722RET6 at custom board;
 - STM32F401CCU6 at BlackPill board;
