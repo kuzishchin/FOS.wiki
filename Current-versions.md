@@ -1,6 +1,6 @@
-- v1.0.2 build 03 06.02.2026 api-1
-- v0.14 built 04.04.2024
-- v0.13 built 18.03.24
-- v0.12 built 12.03.24
-- v0.11 built 27.02.24
-- v0.10 built 14.02.24
+- v1.0.2 build 03 06.02.2026 api-1 **RELEASE**
+- v0.14 built 04.04.2024 **LAST STABLE RELEASE**
+- v0.13 built 18.03.24 **OLD STABLE RELEASE**
+- v0.12 built 12.03.24 **DEPRECATED**
+- v0.11 built 27.02.24 **DEPRECATED**
+- v0.10 built 14.02.24 **DEPRECATED**
