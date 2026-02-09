@@ -1,0 +1,57 @@
+# 1. Run API
+### 1.1 RUN_FOS_ACTIVATE_PSP_MACRO
+### 1.2 void RUN_FOS_InitAndRun()
+### 1.3 void RUN_FOS_MainLoopProc()
+### 1.4 void RUN_FOS_TimHandler()
+#  2. Threads API
+## 2.1 Threads menegment API
+### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
+### 2.1.2 user_desc_t API_FOS_CreateThreadDef(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
+### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
+### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
+### 2.1.7 fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)
+### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
+## 2.2 Time menegment API
+### 2.2.1 void API_FOS_Yield()
+### 2.2.2 fos_ret_t API_FOS_Sleep(uint32_t time)
+# 3. Sync API
+## 3.1 Binary semaphores API
+### 3.1.1 user_desc_t API_FOS_CreateSemBinary(fos_semb_state_t init_state)
+### 3.1.2 fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)
+### 3.1.3 fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)
+### 3.1.4 fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)
+### 3.1.5 fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)
+### 3.1.6 fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)
+## 3.2 Counting semaphores API
+### 3.2.1 user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)
+### 3.2.2 fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms);
+### 3.2.3 fos_ret_t API_FOS_DeleteSemCnt(user_desc_t semc)
+### 3.2.4 fos_ret_t API_FOS_SemCntTake(user_desc_t semc)
+### 3.2.5 fos_ret_t API_FOS_SemCntGive(user_desc_t semc)
+### 3.2.6 fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)
+# 4. Data transfer API
+## 4.1 Queue32
+### 4.1.1 user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)
+### 4.1.2 fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)
+### 4.1.3 fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t* data_ptr, fos_queue_sw_t blocking_mode_sw)
+### 4.1.4 fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)
+### 4.1.5 fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)
+# 5. Log API
+### 5.1 void API_FOS_ErrorSet(uint32_t err_code, char* err_string)
+# 6. File system API
+## 6.1 General
+### 6.1.1 file_err_t API_File_Mount(uint8_t dev_num)
+### 6.1.2 file_err_t API_File_Unmount(uint8_t dev_num)
+## 6.2 File writer
+### 6.2.1 fwriter_t* API_File_CreateFWriter(uint16_t write_buf_len)
+### 6.2.2 fos_ret_t API_FWriter_Open(fwriter_t *p, fsys_path_t *path)
+### 6.2.3 fos_ret_t API_FWriter_Close(fwriter_t *p)
+### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
+### 6.2.5 fos_ret_t API_FWriter_Write(fwriter_t *p, uint8_t* data, uint32_t data_len)
+### 6.2.6 fos_ret_t API_FWriter_FSync(fwriter_t *p)
+### 6.2.7 file_state_t API_FWriter_GetFileState(fwriter_t *p)
+
+
+
