@@ -4,7 +4,7 @@ graph TD;
    B ==> C{{HAL_Init, SystemClock_Config, MX_Init, User init}};
    C == OS initialization should be after system initialization ==> D[RUN_FOS_InitAndRun];
    D <== first go to callback ==> E[USER_FOS_InitAndRun]
-   D == after returnign from callback ==> F(infinity main loop)
+   D == after returning from callback ==> F(infinity main loop)
    F ==> G{{user code region 1}}
    G ==> H[RUN_FOS_MainLoopProc]
    H == first go to user threads ==> J((user threads))
