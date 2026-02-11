@@ -3,6 +3,7 @@
 ### 1.2 void RUN_FOS_InitAndRun()
 ### 1.3 void RUN_FOS_MainLoopProc()
 ### 1.4 void RUN_FOS_TimHandler()
+### 1.5 void USER_FOS_InitAndRun()
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
