@@ -9,6 +9,6 @@ graph TD;
    G ==> H[RUN_FOS_MainLoopProc]
    H == first go to user threads ==> J((user threads))
    J == return from user thread ==> H
-   H ==after returning from user thread==> I{{user code region 2}}
-   I ==infinity loop==> F
+   H == after returning from user thread ==> I{{user code region 2}}
+   I == infinity loop ==> F
 ```
