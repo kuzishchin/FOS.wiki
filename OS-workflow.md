@@ -1,0 +1,14 @@
+```mermaid
+graph TD;
+   A(main entry point) == next macros must be called first ==> B[RUN_FOS_ACTIVATE_PSP_MACRO];
+   B ==> C{{HAL_Init, SystemClock_Config, MX_Init, User init}};
+   C == OS initialization should be after system initialization ==> D[RUN_FOS_InitAndRun];
+   D <== first go to callback ==> E[USER_FOS_InitAndRun]
+   D == after returnign from callback ==> F(infinity main loop)
+   F ==> G{{user code region 1}}
+   G ==> H[RUN_FOS_MainLoopProc]
+   H == first go to user threads ==> J((user threads))
+   J == return from user thread ==> H
+   H ==after returning from user thread==> I{{user code region 2}}
+   I ==infinity loop==> F
+```
