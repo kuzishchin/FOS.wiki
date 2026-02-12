@@ -1,4 +1,4 @@
-- [v1.0.2 build 03 06.02.2026 api-1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.2_build_03) **RELEASE**
+- [v1.0.2 build 03 06.02.2026 api-1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.2_build_03) **PRE RELEASE**
 - [v0.14 built 04.04.2024](https://github.com/kuzishchin/FOS/releases/tag/v0.14) **LAST STABLE RELEASE**
 - [v0.13 built 18.03.24](https://github.com/kuzishchin/FOS/releases/tag/v0.13) **OLD STABLE RELEASE**
 - [v0.12 built 12.03.24](https://github.com/kuzishchin/FOS/releases/tag/v0.12) **BETA RELEASE**
