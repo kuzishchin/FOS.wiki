@@ -3,3 +3,6 @@
 
 # v0.14 built 04.04.2024
 * Not work with optimization at GCC compiller
+
+# v0.13 built 18.03.24
+* Not work with optimization at GCC compiller
