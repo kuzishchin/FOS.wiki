@@ -12,5 +12,5 @@
 6. [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 7. [API](https://github.com/kuzishchin/FOS/wiki/API)
 8. [Current versions](https://github.com/kuzishchin/FOS/wiki/Current-versions)
-9. [Errata](https://github.com/kuzishchin/FOS/wiki/Errata)
-10. [Versions overview](https://github.com/kuzishchin/FOS/blob/main/Versions.md)
+9. [Versions overview](https://github.com/kuzishchin/FOS/blob/main/Versions.md)
+10. [Errata](https://github.com/kuzishchin/FOS/wiki/Errata)
