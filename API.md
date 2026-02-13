@@ -12,7 +12,8 @@
 ### 1.3 void RUN_FOS_MainLoopProc()
 - Main loop handler
 - It should be called in the begin of the main loop
-- This function runs OS routine and then goes context switch to user thread
+- This function runs OS routine and then goes context switch to user thread. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
+- See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.4 void RUN_FOS_TimHandler()
 ### 1.5 void USER_FOS_InitAndRun()
 #  2. Threads API
