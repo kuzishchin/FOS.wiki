@@ -16,11 +16,11 @@
 3.3. [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 
 3.4. [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
-#### 4 .API
+#### 4. API
 4.1 [API-1](https://github.com/kuzishchin/FOS/wiki/API)
 #### 5. Versions
-5.1 [Current versions](https://github.com/kuzishchin/FOS/wiki/Current-versions)
+5.1. [Current versions](https://github.com/kuzishchin/FOS/wiki/Current-versions)
 
-5.2 [Versions overview](https://github.com/kuzishchin/FOS/blob/main/Versions.md)
+5.2. [Versions overview](https://github.com/kuzishchin/FOS/blob/main/Versions.md)
 
-5.3 [Errata](https://github.com/kuzishchin/FOS/wiki/Errata)
+5.3. [Errata](https://github.com/kuzishchin/FOS/wiki/Errata)
