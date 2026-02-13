@@ -18,6 +18,7 @@
 - Main timer handler
 - Place to the main timer interrupt handler
 - This function runs contect switch back to the kernel mode
+- See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 ### 1.5 void USER_FOS_InitAndRun()
 #  2. Threads API
