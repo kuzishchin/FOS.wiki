@@ -20,6 +20,10 @@
 - This function runs contect switch back to the kernel mode. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.5 void USER_FOS_InitAndRun()
+- User defined initialization function
+- User can redefine in a suitable locatio
+- This function called automaticaly via weak mechanism
+- See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
