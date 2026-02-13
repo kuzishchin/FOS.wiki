@@ -1,7 +1,18 @@
 # 1. Run API
 ### 1.1 RUN_FOS_ACTIVATE_PSP_MACRO
+- This is a macros that activate the program stack.
+- It must be called in the very beginning of the 'main'
+- This macros prepears the hardware program stack and activate it
+- See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.2 void RUN_FOS_InitAndRun()
+- Initialization and kernel start
+- It should be called before entering the main loop
+- Thus function prepeare OS kernel and start it
+- See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.3 void RUN_FOS_MainLoopProc()
+- Main loop handler
+- It should be called in the begin of the main loop
+- This function runs OS routine and then goes context switch to user thread
 ### 1.4 void RUN_FOS_TimHandler()
 ### 1.5 void USER_FOS_InitAndRun()
 #  2. Threads API
