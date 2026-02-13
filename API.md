@@ -6,7 +6,7 @@
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.2 void RUN_FOS_InitAndRun()
 - Initialization and kernel start
-- It should be called before entering the main loop
+- It should be called before entering the main loop and after all other initialization procedures
 - Thus function prepeare OS kernel and start it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.3 void RUN_FOS_MainLoopProc()
