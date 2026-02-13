@@ -8,6 +8,6 @@ graph TD;
    F ==> G[Handle states of all the semaphores];
    G ==> H[Thread scheduler];
    H ==> I[Context switch to user thread] ==> M[Uset thread];
-   M ==> J[Context switch to kernel mode];
+   M ==> J[Context switch to kernel mode by timer or API];
    J ==> K[USER_FOS_MainLoopProc Exit]
 ```
