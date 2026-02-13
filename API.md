@@ -15,6 +15,10 @@
 - This function runs OS routine and then goes context switch to user thread. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 ### 1.4 void RUN_FOS_TimHandler()
+- Main timer handler
+- Place to the main timer interrupt handler
+- This function runs contect switch back to the kernel mode
+- See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 ### 1.5 void USER_FOS_InitAndRun()
 #  2. Threads API
 ## 2.1 Threads menegment API
