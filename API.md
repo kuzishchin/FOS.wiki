@@ -35,7 +35,7 @@
 - Create a new thread
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
-- user_init - pointer to the settings for created thread
+- **user_init** - pointer to the settings for created thread
 ```
 // user defined thread initialization
 typedef struct
