@@ -4,31 +4,31 @@
 - It must be called in the very beginning of the 'main'
 - This macros prepears the hardware program stack and activate it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
-- Defined in the Run/fos_run.h
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 ### 1.2 void RUN_FOS_InitAndRun()
 - Initialization and kernel start
 - It should be called before entering the main loop and after all other initialization procedures
 - Thus function prepeare OS kernel and start it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
-- Defined in the Run/fos_run.h
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 ### 1.3 void RUN_FOS_MainLoopProc()
 - Main loop handler
 - It should be called in the begin of the main loop
 - This function runs OS routine and then goes context switch to user thread. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
-- Defined in the Run/fos_run.h
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 ### 1.4 void RUN_FOS_TimHandler()
 - Main timer handler
 - Place to the main timer interrupt handler
 - This function runs contect switch back to the kernel mode. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
-- Defined in the Run/fos_run.h
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 ### 1.5 void USER_FOS_InitAndRun()
 - User defined initialization function
 - User can redefine in a suitable locatio
 - This function called automaticaly via weak mechanism
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
-- weak function defined in the Run/fos_run.c
+- weak function defined in the [Run/fos_run.c](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.c)
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
@@ -51,7 +51,7 @@ typedef struct
 ```
 - Returns the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
-- Defined in the API/fos_api.h
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.2 user_desc_t API_FOS_CreateThreadDef(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
 - Create a new thread with default heap, stack settings and auto allocation
 - Thread-safe, call from the thread or from the main loop
@@ -62,7 +62,7 @@ typedef struct
 - Returns the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
 - See def heap and stack size in fos_conf.h
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
-- Defined in the API/fos_api.h
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
 ### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
 ### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
