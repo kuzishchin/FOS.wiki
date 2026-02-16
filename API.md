@@ -112,6 +112,14 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
+- Blocking current thread till desc thread is terminated
+- Thread-safe, call from the thread
+- Do not call from outside the threads
+- **desc** - descriptor to the being terminated thread
+- **Returns** execution status
+- FOS__FAIL - if desc is wrong
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 2.2 Time menegment API
 ### 2.2.1 void API_FOS_Yield()
 ### 2.2.2 fos_ret_t API_FOS_Sleep(uint32_t time)
