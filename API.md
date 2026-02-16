@@ -32,6 +32,13 @@
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
+- Create a new thread
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the API/fos_api.h
+- user_init - settings for created thread
+- Returns the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
 ### 2.1.2 user_desc_t API_FOS_CreateThreadDef(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
 ### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
 ### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
