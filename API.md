@@ -4,26 +4,31 @@
 - It must be called in the very beginning of the 'main'
 - This macros prepears the hardware program stack and activate it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
+- Defined in the Run/fos_run.h
 ### 1.2 void RUN_FOS_InitAndRun()
 - Initialization and kernel start
 - It should be called before entering the main loop and after all other initialization procedures
 - Thus function prepeare OS kernel and start it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
+- Defined in the Run/fos_run.h
 ### 1.3 void RUN_FOS_MainLoopProc()
 - Main loop handler
 - It should be called in the begin of the main loop
 - This function runs OS routine and then goes context switch to user thread. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
+- Defined in the Run/fos_run.h
 ### 1.4 void RUN_FOS_TimHandler()
 - Main timer handler
 - Place to the main timer interrupt handler
 - This function runs contect switch back to the kernel mode. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
+- Defined in the Run/fos_run.h
 ### 1.5 void USER_FOS_InitAndRun()
 - User defined initialization function
 - User can redefine in a suitable locatio
 - This function called automaticaly via weak mechanism
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
+- weak function defined in the Run/fos_run.c
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
