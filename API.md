@@ -55,7 +55,7 @@ typedef struct
 ### 2.1.2 user_desc_t API_FOS_CreateThreadDef(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
 - Create a new thread with default heap, stack settings and auto allocation
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts (it can lead to unpredictable behavior)
+- Do not call from interrupts
 - **name_ptr** - pointer to the name of the thread
 - **ep**       - user thread entry point
 - **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
@@ -64,6 +64,16 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+- Create a new thread with default heap, stack settings and dynamic allocation
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **name_ptr** - pointer to the name of the thread
+- **ep**       - user thread entry point
+- **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
+- **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
+- See def heap and stack size in fos_conf.h
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
 ### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
 ### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
