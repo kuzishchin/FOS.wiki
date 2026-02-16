@@ -139,11 +139,51 @@ typedef struct
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 user_desc_t API_FOS_CreateSemBinary(fos_semb_state_t init_state)
+- Create a binary semaphore
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **init_state** - initial state of the semaphore
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.1.2 fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)
+- Set binary semaphore timeout in ms
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **semb**       - a binaty semaphore
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** execution status
+- FOS__FAIL - if semb is wrong
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.1.3 fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)
+- Delete a binary semaphore
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **semb** - a binary semaphore to be deleted
+- **Returns** execution status
+- FOS__FAIL - if semb is wrong or error while deleting is occurred
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.1.4 fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)
+- Acquire binary semaphore
+- Thread-safe, call from the thread that is acquiring semaphore
+- Do not call from outside the threads
+- **semb** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semb is wrong or timeout is occurred
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.1.5 fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)
+- Release binary semaphore
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **semb** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semb is wrong
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.1.6 fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)
+- Release binary semaphore for ISR
+- Call from interrupts only
+- **semb** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semb is wrong
 ## 3.2 Counting semaphores API
 ### 3.2.1 user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)
 ### 3.2.2 fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms);
