@@ -75,6 +75,14 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
+- Start the thread with descriptor
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **desc** - user descriptor of the started thread
+- **Returns** execution status
+- FOS__FAIL - if desc is wrong or the thread is not ready to run
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
 ### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
 ### 2.1.7 fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)
