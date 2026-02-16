@@ -90,7 +90,18 @@ typedef struct
 - **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
 - **Returns** execution status
 - Always returns FOS__OK under normal operation
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
+- Terminate the thread with the specified descriptor
+- Thread-safe, call from the thread intended for termination
+- Do not call from interrupts
+- **desc** - descriptor of the thread being terminated
+- **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
+- **Returns** execution status
+- FOS__FAIL - if desc is wrong or the thread is not redy to terminate
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.7 fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)
 ### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
 ## 2.2 Time menegment API
