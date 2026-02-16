@@ -125,6 +125,8 @@ typedef struct
 - Yield to another process
 - Thread-safe, call from the process that yields to another one
 - Do not call from outside the threads
+- See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.2.2 fos_ret_t API_FOS_Sleep(uint32_t time)
 - Send current process to sleep
 - Thread-safe, call from the thread that is sent to sleep
@@ -132,6 +134,8 @@ typedef struct
 - **time** - sleep timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
 - **Returns** execution status
 - Always returns FOS__OK under normal operation
+- See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 user_desc_t API_FOS_CreateSemBinary(fos_semb_state_t init_state)
