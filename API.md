@@ -84,6 +84,12 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
+- Terminate the current thread
+- Thread-safe, call from the thread intended for termination
+- Do not call from outside the threads
+- **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
+- **Returns** execution status
+- Always returns FOS__OK under normal operation
 ### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
 ### 2.1.7 fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)
 ### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
