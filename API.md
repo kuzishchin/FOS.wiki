@@ -329,9 +329,28 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
+- Begin test writing
+- Call from the owner thread
+- **p** - pointer to the writer object
+- **Returns** execution result
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.5 fos_ret_t API_FWriter_Write(fwriter_t *p, uint8_t* data, uint32_t data_len)
+- Write data
+- Thread-safe. Call from any thread, main loop or interrupt
+- **p** - pointer to the writer object
+- **data** - pointer to the written data
+- **data_len** - length of the written data
+- **Returns** execution result
+- Note: written data is copied in one piece
 ### 6.2.6 fos_ret_t API_FWriter_FSync(fwriter_t *p)
+- Synchronize data
+- Call from the owner thread
+- **p** - pointer to the writer object
+- **Returns** execution result
 ### 6.2.7 file_state_t API_FWriter_GetFileState(fwriter_t *p)
+- Receive file state
+- **p** - pointer to the writer object
+- **Returns** file state
 
 
 
