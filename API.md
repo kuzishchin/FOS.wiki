@@ -367,7 +367,7 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
-- **fos_ret_t API_FWriter_StartWriteTest(fwriter_t /*p)**
+- **fos_ret_t API_FWriter_StartWriteTest(fwriter_t \*p)**
 - Begin test writing
 - Call from the owner thread
 - **p** - pointer to the writer object
