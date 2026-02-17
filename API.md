@@ -256,8 +256,32 @@ typedef struct
 - FOS__FAIL - if que is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 4.1.3 fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t* data_ptr, fos_queue_sw_t blocking_mode_sw)
+- Read data from a queue32 for uint32_t data
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **que**      - a queue32
+- **data_ptr** - pointer for read data
+- **blocking_mode_sw** - poll or block switch, blocking mode works only in the thread and queue mode is FOS_QUEUE_MODE__POLL_AND_BLOCK
+- **Returns** execution status
+- FOS__FAIL - if no data is read from the queue
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 4.1.4 fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)
+- Write data to a queue32 for uint32_t data
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **que** - a queue32
+- **data** - data do write in the queue
+- **Returns** execution status
+FOS__FAIL - if no data is written to the queue
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 4.1.5 fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)
+- Write data to a queue32 for uint32_t data from ISR
+- Call from interrupts only (call outside the interrupt has some limitations)
+- **que** - a queue32
+- **data** - data do write in the queue
+- **Returns** execution status
+- FOS__FAIL - if no data is written to the queue
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 5. Log API
 ### 5.1 void API_FOS_ErrorSet(uint32_t err_code, char* err_string)
 # 6. File system API
