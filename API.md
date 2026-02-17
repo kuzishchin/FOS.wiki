@@ -342,15 +342,17 @@ FOS__FAIL - if no data is written to the queue
 - **data_len** - length of the written data
 - **Returns** execution result
 - Note: written data is copied in one piece
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.6 fos_ret_t API_FWriter_FSync(fwriter_t *p)
 - Synchronize data
 - Call from the owner thread
 - **p** - pointer to the writer object
 - **Returns** execution result
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.7 file_state_t API_FWriter_GetFileState(fwriter_t *p)
 - Receive file state
 - **p** - pointer to the writer object
 - **Returns** file state
-
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 
 
