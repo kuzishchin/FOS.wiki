@@ -163,7 +163,8 @@ typedef struct
 - **init_state** - initial state of the semaphore
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.1.2 fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)
+### 3.1.2 API_FOS_SemBinarySetTimeout
+- **fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)**
 - Set binary semaphore timeout in ms
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
