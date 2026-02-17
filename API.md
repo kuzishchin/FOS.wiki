@@ -308,6 +308,13 @@ FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 6.2 File writer
 ### 6.2.1 fwriter_t* API_File_CreateFWriter(uint16_t write_buf_len)
+- Create the writer object
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **write_buf_len** - written buffer size
+- **Returns** the pointer to the writer object
+- write_buf_len must be equel or less then FOS_FILEWR_MAX_BUF_LEN in fos_conf.h
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 6.2.2 fos_ret_t API_FWriter_Open(fwriter_t *p, fsys_path_t *path)
 ### 6.2.3 fos_ret_t API_FWriter_Close(fwriter_t *p)
 ### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
