@@ -222,7 +222,20 @@ typedef struct
 - FOS__FAIL - if semc is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.2.5 fos_ret_t API_FOS_SemCntGive(user_desc_t semc)
+- Release counting semaphore
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **semc** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semc is wrong
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.2.6 fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)
+- Release binary semaphore for ISR
+- Call from interrupts only
+- **semc** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semc is wrong
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 4. Data transfer API
 ## 4.1 Queue32
 ### 4.1.1 user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)
