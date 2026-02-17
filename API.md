@@ -206,7 +206,21 @@ typedef struct
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.2.3 fos_ret_t API_FOS_DeleteSemCnt(user_desc_t semc)
+- Delete a counting semaphore
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **semc** - a semaphore to be deleted
+- **Returns** execution status
+- FOS__FAIL - if semc is wrong or error while deleting is occurred
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.2.4 fos_ret_t API_FOS_SemCntTake(user_desc_t semc)
+- Acquire counting semaphore
+- Thread-safe, call from the thread that is acquiring semaphore
+- Do not call from outside the threads
+- **semc** - binary semaphore user descriptor
+- **Returns** execution status
+- FOS__FAIL - if semc is wrong or timeout is occurred
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 3.2.5 fos_ret_t API_FOS_SemCntGive(user_desc_t semc)
 ### 3.2.6 fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)
 # 4. Data transfer API
