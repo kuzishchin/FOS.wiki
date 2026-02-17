@@ -34,7 +34,7 @@
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 API_FOS_CreateThread
-- **user_desc_t API_FOS_CreateThread(fos_thread_user_init_t /*user_init)**
+- **user_desc_t API_FOS_CreateThread(fos_thread_user_init_t \*user_init)**
 - Create a new thread
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
