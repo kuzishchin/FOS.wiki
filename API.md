@@ -316,7 +316,7 @@ FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 5. Log API
 ### 5.1 API_FOS_ErrorSet
-- **void API_FOS_ErrorSet(uint32_t err_code, char* err_string)**
+- **void API_FOS_ErrorSet(uint32_t err_code, char\* err_string)**
 - Detect an error
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
