@@ -60,7 +60,8 @@ typedef struct
 - **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.2 user_desc_t API_FOS_CreateThreadDef(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+### 2.1.2 API_FOS_CreateThreadDef
+- **user_desc_t API_FOS_CreateThreadDef(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and auto allocation
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -72,6 +73,7 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+- **user_desc_t API_FOS_CreateThreadDyn(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and dynamic allocation
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -82,7 +84,8 @@ typedef struct
 - See def heap and stack size in fos_conf.h
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.4 fos_ret_t API_FOS_RunDesc(user_desc_t desc)
+### 2.1.4 API_FOS_RunDesc
+- **fos_ret_t API_FOS_RunDesc(user_desc_t desc)**
 - Start the thread with descriptor
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -91,7 +94,8 @@ typedef struct
 - FOS__FAIL - if desc is wrong or the thread is not ready to run
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
+### 2.1.5 API_FOS_Terminate
+- **fos_ret_t API_FOS_Terminate(uint8_t terminate_code)**
 - Terminate the current thread. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
 - Do not call from outside the threads
@@ -100,7 +104,8 @@ typedef struct
 - Always returns FOS__OK under normal operation
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
+### 2.1.6 API_FOS_TerminateDesc
+- **fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)**
 - Terminate the thread with the specified descriptor. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
 - Do not call from interrupts
@@ -110,7 +115,8 @@ typedef struct
 - FOS__FAIL - if desc is wrong or the thread is not redy to terminate
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.7 fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)
+### 2.1.7 API_FOS_IsThreadAlive
+- **fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)**
 - This method check if the thread is alive
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -119,7 +125,8 @@ typedef struct
 - FOS__OK - is alive
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
+### 2.1.8 API_FOS_Join
+- **fos_ret_t API_FOS_Join(user_desc_t desc)**
 - Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
 - Thread-safe, call from the thread
 - Do not call from outside the threads
