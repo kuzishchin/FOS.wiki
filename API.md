@@ -209,7 +209,8 @@ typedef struct
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 3.2 Counting semaphores API
-### 3.2.1 user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)
+### 3.2.1 API_FOS_CreateSemCnt
+- **user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)**
 - Create a counting semaphore
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -217,7 +218,8 @@ typedef struct
 - **init_cnt** - initial state of the semaphore (if init_cnt > max_cnt Then init_cnt = max_cnt)
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.2.2 fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms)
+### 3.2.2 API_FOS_SemCntSetTimeout
+- **fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms)**
 - Set counting semaphore timeout in ms
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -226,7 +228,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.2.3 fos_ret_t API_FOS_DeleteSemCnt(user_desc_t semc)
+### 3.2.3 API_FOS_DeleteSemCnt
+- **fos_ret_t API_FOS_DeleteSemCnt(user_desc_t semc)**
 - Delete a counting semaphore
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -234,7 +237,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.2.4 fos_ret_t API_FOS_SemCntTake(user_desc_t semc)
+### 3.2.4 API_FOS_SemCntTake
+- **fos_ret_t API_FOS_SemCntTake(user_desc_t semc)**
 - Acquire counting semaphore
 - Thread-safe, call from the thread that is acquiring semaphore
 - Do not call from outside the threads
@@ -242,7 +246,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.2.5 fos_ret_t API_FOS_SemCntGive(user_desc_t semc)
+### 3.2.5 API_FOS_SemCntGive
+- **fos_ret_t API_FOS_SemCntGive(user_desc_t semc)**
 - Release counting semaphore
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -250,7 +255,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.2.6 fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)
+### 3.2.6 API_FOS_SemCntGiveFromISR
+- **fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)**
 - Release binary semaphore for ISR
 - Call from interrupts only
 - **semc** - binary semaphore user descriptor
@@ -259,7 +265,8 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 4. Data transfer API
 ## 4.1 Queue32
-### 4.1.1 user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)
+### 4.1.1 API_FOS_CreateQueue32
+- **user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)**
 - Create a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -268,7 +275,8 @@ typedef struct
 - **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 4.1.2 fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)
+### 4.1.2 API_FOS_DeleteQueue32
+- **fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)**
 - Delete a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -276,7 +284,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if que is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 4.1.3 fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t* data_ptr, fos_queue_sw_t blocking_mode_sw)
+### 4.1.3 API_FOS_Queue32ReadData
+- **fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t\* data_ptr, fos_queue_sw_t blocking_mode_sw)**
 - Read data from a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -286,7 +295,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if no data is read from the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 4.1.4 fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)
+### 4.1.4 API_FOS_Queue32WriteData
+- **fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -295,7 +305,8 @@ typedef struct
 - **Returns** execution status
 FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 4.1.5 fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)
+### 4.1.5 API_FOS_Queue32WriteDataFromISR
+- **fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data from ISR
 - Call from interrupts only (call outside the interrupt has some limitations)
 - **que** - a queue32
@@ -304,7 +315,8 @@ FOS__FAIL - if no data is written to the queue
 - FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 5. Log API
-### 5.1 void API_FOS_ErrorSet(uint32_t err_code, char* err_string)
+### 5.1 API_FOS_ErrorSet
+- **void API_FOS_ErrorSet(uint32_t err_code, char* err_string)**
 - Detect an error
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -313,14 +325,16 @@ FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 6. File system API
 ## 6.1 General
-### 6.1.1 file_err_t API_File_Mount(uint8_t dev_num)
+### 6.1.1 API_File_Mount
+- **file_err_t API_File_Mount(uint8_t dev_num)**
 - Mount the file system
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts 
 - **dev_num** - mounted device number
 - **Returns execution status**
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 6.1.2 file_err_t API_File_Unmount(uint8_t dev_num)
+### 6.1.2 API_File_Unmount
+- **file_err_t API_File_Unmount(uint8_t dev_num)**
 - Unmount the file system
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -328,7 +342,8 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 6.2 File writer
-### 6.2.1 fwriter_t* API_File_CreateFWriter(uint16_t write_buf_len)
+### 6.2.1 API_File_CreateFWriter
+- **fwriter_t\* API_File_CreateFWriter(uint16_t write_buf_len)**
 - Create the writer object
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -336,26 +351,30 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** the pointer to the writer object
 - write_buf_len must be equel or less then FOS_FILEWR_MAX_BUF_LEN in fos_conf.h
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 6.2.2 fos_ret_t API_FWriter_Open(fwriter_t *p, fsys_path_t *path)
+### 6.2.2 API_FWriter_Open
+- **fos_ret_t API_FWriter_Open(fwriter_t \*p, fsys_path_t \*path)**
 - Open file
 - Call from the owner thread
 - **p**    - pointer to the writer object
 - **path** - path to the file
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
-### 6.2.3 fos_ret_t API_FWriter_Close(fwriter_t *p)
+### 6.2.3 API_FWriter_Close
+- **fos_ret_t API_FWriter_Close(fwriter_t \*p)**
 - Close file
 - Call from the owner thread
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
+- **fos_ret_t API_FWriter_StartWriteTest(fwriter_t /*p)**
 - Begin test writing
 - Call from the owner thread
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
-### 6.2.5 fos_ret_t API_FWriter_Write(fwriter_t *p, uint8_t* data, uint32_t data_len)
+### 6.2.5 API_FWriter_Write
+- **fos_ret_t API_FWriter_Write(fwriter_t \*p, uint8_t\* data, uint32_t data_len)**
 - Write data
 - Thread-safe. Call from any thread, main loop or interrupt
 - **p** - pointer to the writer object
@@ -364,13 +383,15 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution result
 - Note: written data is copied in one piece
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
-### 6.2.6 fos_ret_t API_FWriter_FSync(fwriter_t *p)
+### 6.2.6 API_FWriter_FSync
+- **fos_ret_t API_FWriter_FSync(fwriter_t \*p)**
 - Synchronize data
 - Call from the owner thread
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
-### 6.2.7 file_state_t API_FWriter_GetFileState(fwriter_t *p)
+### 6.2.7 API_FWriter_GetFileState
+- **file_state_t API_FWriter_GetFileState(fwriter_t \*p)**
 - Receive file state
 - **p** - pointer to the writer object
 - **Returns** file state
