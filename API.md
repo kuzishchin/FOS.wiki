@@ -72,7 +72,7 @@ typedef struct
 - See def heap and stack size in fos_conf.h
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 2.1.3 user_desc_t API_FOS_CreateThreadDyn(char* name_ptr, user_thread_ep_t ep, uint8_t priority)
+### 2.1.3 API_FOS_CreateThreadDyn
 - **user_desc_t API_FOS_CreateThreadDyn(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and dynamic allocation
 - Thread-safe, call from the thread or from the main loop
