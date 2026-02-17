@@ -316,7 +316,18 @@ FOS__FAIL - if no data is written to the queue
 - write_buf_len must be equel or less then FOS_FILEWR_MAX_BUF_LEN in fos_conf.h
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 6.2.2 fos_ret_t API_FWriter_Open(fwriter_t *p, fsys_path_t *path)
+- Open file
+- Call from the owner thread
+- **p**    - pointer to the writer object
+- **path** - path to the file
+- **Returns** execution result
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.3 fos_ret_t API_FWriter_Close(fwriter_t *p)
+- Close file
+- Call from the owner thread
+- **p** - pointer to the writer object
+- **Returns** execution result
+- Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
 ### 6.2.4 fos_ret_t API_FWriter_StartWriteTest(fwriter_t *p)
 ### 6.2.5 fos_ret_t API_FWriter_Write(fwriter_t *p, uint8_t* data, uint32_t data_len)
 ### 6.2.6 fos_ret_t API_FWriter_FSync(fwriter_t *p)
