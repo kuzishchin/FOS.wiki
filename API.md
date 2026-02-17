@@ -1,31 +1,36 @@
 # 1. Run API
 ### 1.1 RUN_FOS_ACTIVATE_PSP_MACRO
+- **RUN_FOS_ACTIVATE_PSP_MACRO**
 - This is a macros that activate the hardware program stack (PSP)
 - It must be called in the very beginning of the 'main'
 - This macros prepears the hardware program stack and activate it
 - After that the MCU works with two hardware stack pointers (MSP - main stack pointer) for ISR and (PSP - program stack poiner) for main loop
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
-### 1.2 void RUN_FOS_InitAndRun()
+### 1.2 RUN_FOS_InitAndRun
+- **void RUN_FOS_InitAndRun()**
 - Initialization and kernel start
 - It should be called before entering the main loop and after all other initialization procedures
 - Thus function prepeare OS kernel and start it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
-### 1.3 void RUN_FOS_MainLoopProc()
+### 1.3 RUN_FOS_MainLoopProc
+- **void RUN_FOS_MainLoopProc()**
 - Main loop handler
 - It should be called in the begin of the main loop
 - This function runs OS routine and then goes context switch to user thread. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - After processing this function MCU goes to user thread
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
-### 1.4 void RUN_FOS_TimHandler()
+### 1.4 RUN_FOS_TimHandler
+- **void RUN_FOS_TimHandler()**
 - Main timer handler
 - Place to the main timer interrupt handler
 - This function runs contect switch back to the kernel mode. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
-### 1.5 void USER_FOS_InitAndRun()
+### 1.5 USER_FOS_InitAndRun
+- **void USER_FOS_InitAndRun()**
 - User defined initialization function
 - User can redefine in a suitable locatio
 - This function called automaticaly via weak mechanism
