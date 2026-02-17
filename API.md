@@ -3,7 +3,7 @@
 - This is a macros that activate the hardware program stack (PSP)
 - It must be called in the very beginning of the 'main'
 - This macros prepears the hardware program stack and activate it
-- After that the MCU works with two hardware stack pointers (MSP - main stack pointer) for IRQ and (PSP - program stack poiner) for main loop
+- After that the MCU works with two hardware stack pointers (MSP - main stack pointer) for ISR and (PSP - program stack poiner) for main loop
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 ### 1.2 void RUN_FOS_InitAndRun()
