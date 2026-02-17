@@ -284,10 +284,28 @@ FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 5. Log API
 ### 5.1 void API_FOS_ErrorSet(uint32_t err_code, char* err_string)
+- Detect an error
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **err_code** - error code
+- **err_string** - error descriptive string
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 # 6. File system API
 ## 6.1 General
 ### 6.1.1 file_err_t API_File_Mount(uint8_t dev_num)
+- Mount the file system
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts 
+- **dev_num** - mounted device number
+- **Returns execution status**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 6.1.2 file_err_t API_File_Unmount(uint8_t dev_num)
+- Unmount the file system
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **dev_num** - unmounted device number
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 6.2 File writer
 ### 6.2.1 fwriter_t* API_File_CreateFWriter(uint16_t write_buf_len)
 ### 6.2.2 fos_ret_t API_FWriter_Open(fwriter_t *p, fsys_path_t *path)
