@@ -86,7 +86,7 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.5 fos_ret_t API_FOS_Terminate(uint8_t terminate_code)
-- Terminate the current thread
+- Terminate the current thread. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
 - Do not call from outside the threads
 - **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
@@ -95,7 +95,7 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.6 fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)
-- Terminate the thread with the specified descriptor
+- Terminate the thread with the specified descriptor. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
 - Do not call from interrupts
 - **desc** - descriptor of the thread being terminated
@@ -114,7 +114,7 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.1.8 fos_ret_t API_FOS_Join(user_desc_t desc)
-- Blocking current thread till desc thread is terminated
+- Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
 - Thread-safe, call from the thread
 - Do not call from outside the threads
 - **desc** - descriptor to the being terminated thread
@@ -124,13 +124,13 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ## 2.2 Time menegment API
 ### 2.2.1 void API_FOS_Yield()
-- Yield to another process
+- Yield to another process. MCU returns to kernel mode.
 - Thread-safe, call from the process that yields to another one
 - Do not call from outside the threads
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 2.2.2 fos_ret_t API_FOS_Sleep(uint32_t time)
-- Send current process to sleep
+- Send current process to sleep. MCU returns to kernel mode.
 - Thread-safe, call from the thread that is sent to sleep
 - Do not call from outside the threads
 - **time** - sleep timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
