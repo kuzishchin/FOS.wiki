@@ -33,7 +33,8 @@
 - weak function defined in the [Run/fos_run.c](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.c)
 #  2. Threads API
 ## 2.1 Threads menegment API
-### 2.1.1 user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)
+### 2.1.1 user_desc_t API_FOS_CreateThread
+- **user_desc_t API_FOS_CreateThread(fos_thread_user_init_t *user_init)**
 - Create a new thread
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
