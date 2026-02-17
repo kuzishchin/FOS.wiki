@@ -172,7 +172,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.1.3 fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)
+### 3.1.3 API_FOS_DeleteSemBinary
+- **fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)**
 - Delete a binary semaphore
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -180,7 +181,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.1.4 fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)
+### 3.1.4 API_FOS_SemBinaryTake
+- **fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)**
 - Acquire binary semaphore
 - Thread-safe, call from the thread that is acquiring semaphore
 - Do not call from outside the threads
@@ -188,7 +190,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.1.5 fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)
+### 3.1.5 API_FOS_SemBinaryGive
+- **fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)**
 - Release binary semaphore
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
@@ -196,7 +199,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-### 3.1.6 fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)
+### 3.1.6 API_FOS_SemBinaryGiveFromISR
+- **fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)**
 - Release binary semaphore for ISR
 - Call from interrupts only
 - **semb** - binary semaphore user descriptor
