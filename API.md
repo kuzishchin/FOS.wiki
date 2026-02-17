@@ -239,7 +239,22 @@ typedef struct
 # 4. Data transfer API
 ## 4.1 Queue32
 ### 4.1.1 user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)
+- Create a queue32 for uint32_t data
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **size**       - max data count in uint32_t pithes
+- **mode**       - queue mode
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 4.1.2 fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)
+- Delete a queue32 for uint32_t data
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts
+- **que** - a queue32 to be deleted
+- **Returns** execution status
+- FOS__FAIL - if que is wrong or error while deleting is occurred
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 ### 4.1.3 fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t* data_ptr, fos_queue_sw_t blocking_mode_sw)
 ### 4.1.4 fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)
 ### 4.1.5 fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)
