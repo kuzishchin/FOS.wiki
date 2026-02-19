@@ -101,7 +101,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if desc is wrong or the thread is not ready to run
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
-- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)\
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
 ### 2.1.5 API_FOS_Terminate
 - **fos_ret_t API_FOS_Terminate(uint8_t terminate_code)**
