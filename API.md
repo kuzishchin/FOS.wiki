@@ -7,13 +7,15 @@
 - After that the MCU works with two hardware stack pointers (MSP - main stack pointer) for ISR and (PSP - program stack poiner) for main loop
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
+- Actual from v0.10
 ### 1.2 RUN_FOS_InitAndRun
 - **void RUN_FOS_InitAndRun()**
 - Initialization and kernel start
 - It should be called before entering the main loop and after all other initialization procedures
-- Thus function prepeare OS kernel and start it
+- This function prepeare OS kernel and start it
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
+- Actual from v0.10
 ### 1.3 RUN_FOS_MainLoopProc
 - **void RUN_FOS_MainLoopProc()**
 - Main loop handler
@@ -22,6 +24,7 @@
 - After processing this function MCU goes to user thread
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
+- Actual from v0.10
 ### 1.4 RUN_FOS_TimHandler
 - **void RUN_FOS_TimHandler()**
 - Main timer handler
@@ -29,6 +32,7 @@
 - This function runs contect switch back to the kernel mode. See [OS routine](https://github.com/kuzishchin/FOS/wiki/OS-routine)
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
+- Actual from v0.10
 ### 1.5 USER_FOS_InitAndRun
 - **void USER_FOS_InitAndRun()**
 - User defined initialization function
@@ -36,6 +40,7 @@
 - This function called automaticaly via weak mechanism
 - See [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 - weak function defined in the [Run/fos_run.c](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.c)
+- Actual from v0.10
 #  2. Threads API
 ## 2.1 Threads menegment API
 ### 2.1.1 API_FOS_CreateThread
@@ -60,6 +65,7 @@ typedef struct
 - **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 2.1.2 API_FOS_CreateThreadDef
 - **user_desc_t API_FOS_CreateThreadDef(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and auto allocation
@@ -69,9 +75,10 @@ typedef struct
 - **ep**       - user thread entry point
 - **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
 - **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
-- See def heap and stack size in fos_conf.h
+- See def heap and stack size in [fos_conf.h]((https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 2.1.3 API_FOS_CreateThreadDyn
 - **user_desc_t API_FOS_CreateThreadDyn(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and dynamic allocation
@@ -84,6 +91,7 @@ typedef struct
 - See def heap and stack size in fos_conf.h
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ### 2.1.4 API_FOS_RunDesc
 - **fos_ret_t API_FOS_RunDesc(user_desc_t desc)**
 - Start the thread with descriptor
@@ -93,7 +101,8 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if desc is wrong or the thread is not ready to run
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
-- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)\
+- Actual from v0.10
 ### 2.1.5 API_FOS_Terminate
 - **fos_ret_t API_FOS_Terminate(uint8_t terminate_code)**
 - Terminate the current thread. MCU returns to kernel mode.
@@ -104,6 +113,7 @@ typedef struct
 - Always returns FOS__OK under normal operation
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 2.1.6 API_FOS_TerminateDesc
 - **fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)**
 - Terminate the thread with the specified descriptor. MCU returns to kernel mode.
@@ -115,6 +125,7 @@ typedef struct
 - FOS__FAIL - if desc is wrong or the thread is not redy to terminate
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 2.1.7 API_FOS_IsThreadAlive
 - **fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)**
 - This method check if the thread is alive
@@ -125,6 +136,7 @@ typedef struct
 - FOS__OK - is alive
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ### 2.1.8 API_FOS_Join
 - **fos_ret_t API_FOS_Join(user_desc_t desc)**
 - Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
@@ -135,6 +147,7 @@ typedef struct
 - FOS__FAIL - if desc is wrong
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ## 2.2 Time menegment API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
@@ -143,6 +156,7 @@ typedef struct
 - Do not call from outside the threads
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 2.2.2 API_FOS_Sleep
 - **fos_ret_t API_FOS_Sleep(uint32_t time)**
 - Send current process to sleep. MCU returns to kernel mode.
@@ -153,6 +167,7 @@ typedef struct
 - Always returns FOS__OK under normal operation
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
@@ -163,6 +178,7 @@ typedef struct
 - **init_state** - initial state of the semaphore
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 3.1.2 API_FOS_SemBinarySetTimeout
 - **fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)**
 - Set binary semaphore timeout in ms
@@ -173,6 +189,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ### 3.1.3 API_FOS_DeleteSemBinary
 - **fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)**
 - Delete a binary semaphore
@@ -182,6 +199,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ### 3.1.4 API_FOS_SemBinaryTake
 - **fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)**
 - Acquire binary semaphore
@@ -191,6 +209,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 3.1.5 API_FOS_SemBinaryGive
 - **fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)**
 - Release binary semaphore
@@ -200,6 +219,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 3.1.6 API_FOS_SemBinaryGiveFromISR
 - **fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)**
 - Release binary semaphore for ISR
@@ -208,6 +228,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from vXXX
 ## 3.2 Counting semaphores API
 ### 3.2.1 API_FOS_CreateSemCnt
 - **user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)**
@@ -323,6 +344,7 @@ FOS__FAIL - if no data is written to the queue
 - **err_code** - error code
 - **err_string** - error descriptive string
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 # 6. File system API
 ## 6.1 General
 ### 6.1.1 API_File_Mount
@@ -333,6 +355,7 @@ FOS__FAIL - if no data is written to the queue
 - **dev_num** - mounted device number
 - **Returns execution status**
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 6.1.2 API_File_Unmount
 - **file_err_t API_File_Unmount(uint8_t dev_num)**
 - Unmount the file system
@@ -341,6 +364,7 @@ FOS__FAIL - if no data is written to the queue
 - **dev_num** - unmounted device number
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ## 6.2 File writer
 ### 6.2.1 API_File_CreateFWriter
 - **fwriter_t\* API_File_CreateFWriter(uint16_t write_buf_len)**
@@ -351,6 +375,7 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** the pointer to the writer object
 - write_buf_len must be equel or less then FOS_FILEWR_MAX_BUF_LEN in fos_conf.h
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v0.10
 ### 6.2.2 API_FWriter_Open
 - **fos_ret_t API_FWriter_Open(fwriter_t \*p, fsys_path_t \*path)**
 - Open file
@@ -359,6 +384,7 @@ FOS__FAIL - if no data is written to the queue
 - **path** - path to the file
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 ### 6.2.3 API_FWriter_Close
 - **fos_ret_t API_FWriter_Close(fwriter_t \*p)**
 - Close file
@@ -366,6 +392,7 @@ FOS__FAIL - if no data is written to the queue
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 ### 6.2.4 API_FWriter_StartWriteTest
 - **fos_ret_t API_FWriter_StartWriteTest(fwriter_t \*p)**
 - Begin test writing
@@ -373,6 +400,7 @@ FOS__FAIL - if no data is written to the queue
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 ### 6.2.5 API_FWriter_Write
 - **fos_ret_t API_FWriter_Write(fwriter_t \*p, uint8_t\* data, uint32_t data_len)**
 - Write data
@@ -383,6 +411,7 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution result
 - Note: written data is copied in one piece
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 ### 6.2.6 API_FWriter_FSync
 - **fos_ret_t API_FWriter_FSync(fwriter_t \*p)**
 - Synchronize data
@@ -390,11 +419,13 @@ FOS__FAIL - if no data is written to the queue
 - **p** - pointer to the writer object
 - **Returns** execution result
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 ### 6.2.7 API_FWriter_GetFileState
 - **file_state_t API_FWriter_GetFileState(fwriter_t \*p)**
 - Receive file state
 - **p** - pointer to the writer object
 - **Returns** file state
 - Defined in the [File/fwriter.h](https://github.com/kuzishchin/FOS/blob/main/src/File/fwriter.h)
+- Actual from v0.10
 
 
