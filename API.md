@@ -91,7 +91,7 @@ typedef struct
 - See def heap and stack size in fos_conf.h
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from vXXX
+- Actual from v0.14
 ### 2.1.4 API_FOS_RunDesc
 - **fos_ret_t API_FOS_RunDesc(user_desc_t desc)**
 - Start the thread with descriptor
@@ -136,7 +136,7 @@ typedef struct
 - FOS__OK - is alive
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from vXXX
+- Actual from v0.14
 ### 2.1.8 API_FOS_Join
 - **fos_ret_t API_FOS_Join(user_desc_t desc)**
 - Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
@@ -147,7 +147,7 @@ typedef struct
 - FOS__FAIL - if desc is wrong
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from vXXX
+- Actual from v0.14
 ## 2.2 Time menegment API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
@@ -199,7 +199,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from vXXX
+- Actual from v0.14
 ### 3.1.4 API_FOS_SemBinaryTake
 - **fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)**
 - Acquire binary semaphore
