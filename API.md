@@ -75,7 +75,7 @@ typedef struct
 - **ep**       - user thread entry point
 - **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
 - **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
-- See def heap and stack size in [fos_conf.h]((https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+- See def heap and stack size in [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
