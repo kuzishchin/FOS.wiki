@@ -24,7 +24,7 @@ graph TD;
 // user defined
 void USER_FOS_InitAndRun()
 {
-// creating user thread befor starting OS
+// creating user thread befor starting OS is here
 }
 
 int main(void)                   // Entry point
@@ -41,7 +41,7 @@ int main(void)                   // Entry point
 
  RUN_FOS_InitAndRun();           // OS initialization
 
- // Here 
+// creating user thread after starting OS is here
 
  whilw(1)
  {
