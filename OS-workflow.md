@@ -20,3 +20,4 @@ int main(void)                   // Entry point
 
 ...
 ```
+- Next step, all system, HAL and user initialization must be called as usual.
