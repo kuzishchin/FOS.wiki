@@ -18,6 +18,15 @@ graph TD;
 - If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
 - Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
 ```
+#include "Run/fos_run.h"
+........
+
+// user defined
+void USER_FOS_InitAndRun()
+{
+// creating user thread befor starting OS
+}
+
 int main(void)                   // Entry point
 {
  RUN_FOS_ACTIVATE_PSP_MACRO      // Call first
@@ -28,9 +37,11 @@ int main(void)                   // Entry point
  HAL_Init();
  SystemClock_Config();
  MX_Init();
- User init();
+ User_init();
 
  RUN_FOS_InitAndRun();           // OS initialization
+
+ // Here 
 
  whilw(1)
  {
