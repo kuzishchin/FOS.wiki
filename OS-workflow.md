@@ -21,3 +21,4 @@ int main(void)                   // Entry point
 ...
 ```
 - Next step, all system, HAL and user initialization must be called as usual.
+- After all initialization process, just befor the infinity loop entering RUN_FOS_InitAndRun must be called. This function prepears the operation system to start.
