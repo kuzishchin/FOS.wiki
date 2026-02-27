@@ -23,3 +23,4 @@ int main(void)                   // Entry point
 - Next step, all system, HAL and user initialization must be called as usual.
 - After all initialization process, just befor the main infinity loop entering RUN_FOS_InitAndRun must be called. This function prepears the operation system to start.
 - If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
+- Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
