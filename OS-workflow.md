@@ -12,4 +12,4 @@ graph TD;
    I == infinity loop ==> F
 ```
 
-Just after entering the entry point the RUN_FOS_ACTIVATE_PSP_MACRO must be called. This macros activate the hardware program stack pointer (PSP) that is uded the FOS for switch context. It is strongle recomendate not to call ather function before this macros.
+- Just after entering the entry point the RUN_FOS_ACTIVATE_PSP_MACRO must be called. This macros activate the hardware program stack pointer (PSP) that is uded the FOS for switch context. It is strongle recomendate not to call ather function before this macros.
