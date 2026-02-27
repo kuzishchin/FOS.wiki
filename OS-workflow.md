@@ -20,7 +20,8 @@ graph TD;
 - If the user creating thread is needed after startin OS, it can be done after RUN_FOS_InitAndRun. Also it can be done int the other thread.
 - Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
 - Back context switch to the main loop is performed by timer after the context switch time (defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)) or API function that block the current thread.
-- After RUN_FOS_InitAndRun any user function can be called.
+- After RUN_FOS_InitAndRun any user function can be called. But it is strongly recommend avoid any blocking function like HAL_Delay.
+
 ```
 #include "Run/fos_run.h"
 ........
