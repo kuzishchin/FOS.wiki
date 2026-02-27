@@ -22,5 +22,26 @@ int main(void)                   // Entry point
 {
  RUN_FOS_ACTIVATE_PSP_MACRO      // Call first
 
+/*
+ System, HAL and user initialization below
+*/
+ HAL_Init();
+ SystemClock_Config();
+ MX_Init();
+ User init();
+
+ RUN_FOS_InitAndRun();           // OS initialization
+
+ whilw(1)
+ {
+   RUN_FOS_MainLoopProc();       // OS sheduler
+
+   /*
+    User code below
+   */
+   ...
+ }
+}
+
 ...
 ```
