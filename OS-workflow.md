@@ -13,6 +13,10 @@ graph TD;
 ```
 
 - Just after entering the entry point the RUN_FOS_ACTIVATE_PSP_MACRO must be called. This macros activate the hardware program stack pointer (PSP) that is uded the FOS for switch context. It is strongle recomendate not to call ather function before this macros.
+- Next step, all system, HAL and user initialization must be called as usual.
+- After all initialization process, just befor the main infinity loop entering RUN_FOS_InitAndRun must be called. This function prepears the operation system to start.
+- If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
+- Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
 ```
 int main(void)                   // Entry point
 {
@@ -20,7 +24,3 @@ int main(void)                   // Entry point
 
 ...
 ```
-- Next step, all system, HAL and user initialization must be called as usual.
-- After all initialization process, just befor the main infinity loop entering RUN_FOS_InitAndRun must be called. This function prepears the operation system to start.
-- If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
-- Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
