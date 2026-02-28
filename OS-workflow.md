@@ -18,7 +18,7 @@ graph TD;
 - If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
 - If the user creating thread is needed before starting OS, it must be done in the USER_FOS_InitAndRun.
 - If the user creating thread is needed after starting OS, it can be done after RUN_FOS_InitAndRun. Also it can be done into the other thread.
-- Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS sheduler, pick the necxt thread and switch context to it.
+- Just after entering the main infinity loop the RUN_FOS_MainLoopProc should be called. This function runs the OS scheduler, pick the next thread and switch context to it.
 - Back context switch to the main loop is performed by timer after the context switch time (defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)) or API function that block the current thread.
 - After RUN_FOS_InitAndRun any user function can be called. But it is strongly recommend avoid any blocking function like HAL_Delay.
 
@@ -29,7 +29,7 @@ graph TD;
 // user defined
 void USER_FOS_InitAndRun()
 {
-// creating user thread befor starting OS is here
+// creating user thread before starting OS is here
 }
 
 int main(void)                   // Entry point
