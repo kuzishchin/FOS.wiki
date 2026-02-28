@@ -13,8 +13,8 @@ graph TD;
 ```
 
 - Just after entering the entry point the RUN_FOS_ACTIVATE_PSP_MACRO must be called. This macro activates the hardware program stack pointer (PSP) that is used by the OS for the switch context. It is strongly recommended not to call any other functions before this macro.
-- Next step, all system, HAL and user initialization must be called as usual.
-- After all initialization process, just befor the main infinity loop entering RUN_FOS_InitAndRun must be called. This function prepears the operation system to start.
+- At the next step all system, HAL and user initialization must be called as usual.
+- After all initialization process, just befor the main infinity loop entering RUN_FOS_InitAndRun must be called. This function prepares the operating system to start.
 - If USER_FOS_InitAndRun is difined by user it is avtomatically called in the end of the OS initialization process.
 - If the user creating thread is needed before startin OS, it must be done in the USER_FOS_InitAndRun.
 - If the user creating thread is needed after startin OS, it can be done after RUN_FOS_InitAndRun. Also it can be done int the other thread.
