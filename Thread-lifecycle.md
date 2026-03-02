@@ -11,6 +11,7 @@ graph TD;
    G == deleate thread stack, heap and object ==> I[DELEATED]
    H ==> J[No] ==> K[NOT DELEATED]
 ```
-- After creating of the thread by API it has FOS__THREAD_READY_TO_RUN mode.
+- After creating of the thread by API it`s mode is FOS__THREAD_READY_TO_RUN.
 - Created thread can be run by API and it`s mode changes to the FOS__THREAD_RUN.
-- All thre
+- Threads can be terminated by API or if they leave its main function.
+- Threads with dynamic allocation will be deleted from heap after terminating, while one with static allocation does`t.
