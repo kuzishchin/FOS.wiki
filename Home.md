@@ -8,6 +8,7 @@
 1.1. [Fly Operating System (FOS)](https://github.com/kuzishchin/FOS/wiki/Fly-Operating-System-(FOS))
 #### 2. Guides and manuals
 2.1. [FOS short installation guide](https://github.com/kuzishchin/FOS/wiki/FOS-short-installation-guide)
+2.2. []()
 #### 3. Diagrams
 3.1. [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 
