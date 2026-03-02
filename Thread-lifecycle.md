@@ -11,3 +11,4 @@ graph TD;
    G == deleate thread stack, heap and object ==> I[DELEATED]
    H ==> J[No] ==> K[NOT DELEATED]
 ```
+- 
