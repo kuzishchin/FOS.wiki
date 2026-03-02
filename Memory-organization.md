@@ -1,0 +1,1 @@
+- There are three arrays for dynamic system and user memory organization: kernel_stack, kernel_heap and threads_heap.
