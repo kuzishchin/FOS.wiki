@@ -10,3 +10,4 @@ graph TD;
    D -- terminating event --> A;
 ```
 - Thread has FOS_THREAD_SUSPEND state only if it`s mode is not FOS_THREAD_RUN.
+- Thread has FOS__THREAD_RUNNING or FOS__THREAD_BLOCKED states only if it`s mode is FOS_THREAD_RUN.
