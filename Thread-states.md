@@ -9,3 +9,4 @@ graph TD;
    D == releasing event ==> B;
    D -- terminating event --> A;
 ```
+- Thread has FOS_THREAD_SUSPEND state only if it`s mode is not FOS_THREAD_RUN.
