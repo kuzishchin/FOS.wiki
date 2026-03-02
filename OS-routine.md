@@ -11,3 +11,4 @@ graph TD;
    M ==> J[Context switch to kernel mode by timer or API];
    J ==> K[USER_FOS_MainLoopProc Exit]
 ```
+
