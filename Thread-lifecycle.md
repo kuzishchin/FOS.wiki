@@ -11,4 +11,6 @@ graph TD;
    G == deleate thread stack, heap and object ==> I[DELEATED]
    H ==> J[No] ==> K[NOT DELEATED]
 ```
-- After creating of the thread by API it has FOS__THREAD_READY_TO_RUN mode;
+- After creating of the thread by API it has FOS__THREAD_READY_TO_RUN mode.
+- Created thread can be run by API and it`s mode changes to the FOS__THREAD_RUN.
+- All thre
