@@ -11,3 +11,4 @@ graph TD;
 ```
 - Thread has FOS_THREAD_SUSPEND state only if it`s mode is not FOS_THREAD_RUN.
 - Thread has FOS__THREAD_READY or FOS__THREAD_RUNNING or FOS__THREAD_BLOCKED states only if it`s mode is FOS_THREAD_RUN.
+- Only one thread can has FOS__THREAD_RUNNING state. This thread is performed at the MCU core that time.
