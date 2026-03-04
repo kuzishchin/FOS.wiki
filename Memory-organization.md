@@ -17,4 +17,4 @@
 
 # Thread memory region
 - Local thread stack contains the OS thread stack. It`s size is 1 kbite by default. Default value can be adjusted in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h). It is possible redefine the stack size while creatin user thread via API.
-- Local thread heap 
+- Local thread heap contains all variables dynamically allocated from the thread via API. (This feature is awaiting and now not allowed).
