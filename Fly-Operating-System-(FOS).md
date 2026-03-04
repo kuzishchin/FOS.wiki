@@ -12,6 +12,11 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 - ARM Cortex-M4 with FPU;
 - ARM Cortex-M7 with FPU;
 
+## FOS supports follow compillers:
+- IAR ARM v8.22.1.15700 (with maximum speed optimization exept "Common subexpression elimination" and "Instruction scheduling");
+- GCC v7-2018-q2-update (with optimization);
+
+# System requirements
 ## Minimum system requirements
 - Free flash size: 16 kbytes
 - Free SRAM size: kernel variables = 2 kbytes, kernel stack = 2 kbytes, kernel heap = 2 kbytes, threads heap = 10 kbytes  => Total = 16 kbytes
@@ -23,11 +28,6 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 ## Default system requirements
 - Free flash size: 32 kbytes
 - Free SRAM size: kernel variables = 2 kbytes, kernel stack = 2 kbytes, kernel heap = 4 kbytes, threads heap = 32 kbytes  => Total = 40 kbytes
-
-## FOS supports follow compillers:
-- IAR ARM v8.22.1.15700 (with maximum speed optimization exept "Common subexpression elimination" and "Instruction scheduling");
-- GCC v7-2018-q2-update (with optimization);
-
 
 # Test information
 OS has been tested with follow MCUs:
