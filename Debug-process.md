@@ -5,6 +5,7 @@
 - The sturucture of the heap is below
 
 ```
+// heap
 typedef struct
 {
 	dmem_heap_var_t  var;       // variables
@@ -14,6 +15,7 @@ typedef struct
 
 } dmem_heap_t;
 
+// heap debug
 typedef struct
 {
 	dmem_heap_dbg_note_t free;   // free parts
@@ -27,6 +29,7 @@ typedef struct
 
 } dmem_heap_dbg_t;
 
+// heap part debug
 typedef struct
 {
 	uint16_t parts_cnt;           // part counter
