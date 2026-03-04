@@ -1,0 +1,40 @@
+# Debug of heap
+- It is possible to debug of using heaps by standard debugging procedure.
+- For the system heap debugging the variable 'kernel_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- For the threads heap debugging the variable 'threads_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- The sturucture of the heap is below
+'''
+// heap
+typedef struct
+{
+	dmem_heap_var_t  var;       // variables
+	dmem_heap_set_t  set;       // sets
+	dmem_heap_cset_t cset;      // consta sets
+	dmem_heap_dbg_t  dbg;       // debug
+
+} dmem_heap_t;
+
+// debug
+typedef struct
+{
+	dmem_heap_dbg_note_t free;   // free parts
+	dmem_heap_dbg_note_t alloc;  // allocated parts
+
+	uint32_t heap_size_bytes;    // heap size, bytes
+	float    alloc_p;            // allocated space in %
+	float    free_p;             // free space in %
+
+	uint16_t addres_err_part;    // addres of the part withc is damage
+
+} dmem_heap_dbg_t;
+
+// debug part note
+typedef struct
+{
+	uint16_t parts_cnt;           // part counter
+	uint32_t min_size_bytes;      // size of the smaller part, byte
+	uint32_t max_size_bytes;      // size of the biggest part, byte
+	uint32_t all_parts_bytes;     // sizer all of parts, bytes
+
+} dmem_heap_dbg_note_t;
+'''
