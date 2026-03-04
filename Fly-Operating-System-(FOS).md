@@ -17,11 +17,11 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 - Free SRAM size: kernel variables = 2 kbytes, kernel stack = 2 kbytes, kernel heap = 2 kbytes, threads heap = 10 kbytes  => Total = 16 kbytes
 
 ## Recommended system requirements
-- Free flash size: 16 kbytes
+- Free flash size: 32 kbytes
 - Free SRAM size: kernel variables = 2 kbytes, kernel stack = 2 kbytes, kernel heap = 4 kbytes, threads heap = 24 kbytes  => Total = 32 kbytes
 
 ## Default system requirements
-- Free flash size: 16 kbytes
+- Free flash size: 32 kbytes
 - Free SRAM size: kernel variables = 2 kbytes, kernel stack = 2 kbytes, kernel heap = 4 kbytes, threads heap = 32 kbytes  => Total = 40 kbytes
 
 ## FOS supports follow compillers:
