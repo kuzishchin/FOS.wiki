@@ -40,8 +40,8 @@ typedef struct
 } dmem_heap_dbg_note_t;
 ```
 - Good point is to adjust heap size to have`alloc_p` is between from 10% to 75%.
-- If system heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_KERNEL_HEAP` and string `Wrong CRC in kernel heap`.
+- If kernel heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_KERNEL_HEAP` and string `Wrong CRC in kernel heap`.
 - If threads heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_THREADS_HEAP` and string `Wrong CRC in kernel heap`.
 - The addres of the damaged note can be found in the variable `addres_err_part` in the heap debug.
 - Protection infinity loop is performed into the `API_FOS_ErrorSet` function.
-- Heap checking 
+- Heap checking is performd by timer with period `FOS_HEAP_CHECK_PERIOD_MS` defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
