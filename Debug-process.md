@@ -38,4 +38,4 @@ typedef struct
 
 } dmem_heap_dbg_note_t;
 ```
-- Good point is to adjust heap size to have 'alloc_p' is between from 10% to 75%.
+- Good point is to adjust heap size to have`alloc_p` is between from 10% to 75%.
