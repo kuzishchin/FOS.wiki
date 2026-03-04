@@ -1,9 +1,8 @@
-# Debug of heap
+# Debug of the heap
 - It is possible to debug of using heaps by standard debugging procedure.
 - For the system heap debugging the variable 'kernel_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - For the threads heap debugging the variable 'threads_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - The sturucture of the heap is below
-
 ```
 // heap
 typedef struct
@@ -38,5 +37,5 @@ typedef struct
 	uint32_t all_parts_bytes;     // sizer all of parts, bytes
 
 } dmem_heap_dbg_note_t;
-
 ```
+- Good point is to adjust heap size to have alloc_p is between from 10% to 75%.
