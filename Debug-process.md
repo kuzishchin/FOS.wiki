@@ -4,7 +4,7 @@
 - For the threads heap debugging the variable 'threads_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - The sturucture of the heap is below
 
-'''
+```
 typedef struct
 {
 	dmem_heap_var_t  var;       // variables
@@ -36,4 +36,4 @@ typedef struct
 
 } dmem_heap_dbg_note_t;
 
-'''
+```
