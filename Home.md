@@ -10,6 +10,8 @@
 2.1. [FOS short installation guide](https://github.com/kuzishchin/FOS/wiki/FOS-short-installation-guide)
 
 2.2. [Memory organization](https://github.com/kuzishchin/FOS/wiki/Memory-organization)
+
+2.3. [Debug process](https://github.com/kuzishchin/FOS/wiki/Debug-process)
 #### 3. Diagrams
 3.1. [OS workflow](https://github.com/kuzishchin/FOS/wiki/OS-workflow)
 
