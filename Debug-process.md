@@ -1,4 +1,5 @@
 # Debug of the heap
+- Heap is a linked list with CRC node head protection.
 - It is possible to debug of using heaps by standard debugging procedure.
 - For the system heap debugging the variable `kernel_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - For the threads heap debugging the variable `threads_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
@@ -39,3 +40,6 @@ typedef struct
 } dmem_heap_dbg_note_t;
 ```
 - Good point is to adjust heap size to have`alloc_p` is between from 10% to 75%.
+- If system heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_KERNEL_HEAP` and string `Wrong CRC in kernel heap`.
+- If threads heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_THREADS_HEAP` and string `Wrong CRC in kernel heap`.
+- The addres of the damaged note can be found in the variable `addres_err_part` in the heap debug.
