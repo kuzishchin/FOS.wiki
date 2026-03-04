@@ -1,7 +1,7 @@
 # Debug of the heap
 - It is possible to debug of using heaps by standard debugging procedure.
-- For the system heap debugging the variable 'kernel_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
-- For the threads heap debugging the variable 'threads_heap' defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- For the system heap debugging the variable `kernel_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- For the threads heap debugging the variable `threads_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - The sturucture of the heap is below
 ```
 // heap
