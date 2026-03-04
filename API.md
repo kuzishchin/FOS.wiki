@@ -349,7 +349,7 @@ FOS__FAIL - if no data is written to the queue
 # 5. Log API
 ### 5.1 API_FOS_ErrorSet
 - **void API_FOS_ErrorSet(uint32_t err_code, char\* err_string)**
-- Detect an error
+- Detect an error. Protection infinity loop is performed into the API_FOS_ErrorSet function.
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts
 - **err_code** - error code
