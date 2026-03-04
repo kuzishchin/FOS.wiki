@@ -43,3 +43,4 @@ typedef struct
 - If system heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_KERNEL_HEAP` and string `Wrong CRC in kernel heap`.
 - If threads heap damage is detected, the `API_FOS_ErrorSet` is called with code `FOS_ERROR_THREADS_HEAP` and string `Wrong CRC in kernel heap`.
 - The addres of the damaged note can be found in the variable `addres_err_part` in the heap debug.
+- Protection cathing infinity loop is performed into the API_FOS_ErrorSet function.
