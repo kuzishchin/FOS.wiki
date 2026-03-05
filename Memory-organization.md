@@ -8,6 +8,7 @@
 - The **kernel stack** contains the stack of the main loop which is pointed hardware program stack pointer (PSP) after its activation.
 - The **kernel heap** contains all dynamically allocated operating system objects.
 - The **threads heap** contains memory region of each thread and buffers of file writer objects. The thread memory region contains the **thread\`s local stack** and the **thread\`s local heap**.
+## Thread local memory
 
 # Memory using
 - The compiler stack should be large enough for all ISR routine. The size of 4 kbytes is good choice for using many IRQ procedures. It is adjusted up in the compiler setups.
