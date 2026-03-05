@@ -52,3 +52,4 @@ typedef struct
 - Also here the `FOS_ERROR_STACK_WML` is defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
 - If the stack watermark level of any threads becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_THREADS_STACK` and string `Thread stack overflow`
 - If the kernel stack watermark level becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_KERNEL_STACK` and string `Kernel stack overflow`
+- The default `FOS_ERROR_STACK_WML` is 80%. While debugging the good point is to decrease the `FOS_ERROR_STACK_WML` till to 40-60% and check if no overflow error is occured. Do not forget before release to return this variable to it`s default value (80%).
