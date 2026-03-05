@@ -1,13 +1,13 @@
 # Greneral information
 ## Compiler memory
-- There are two compiler allocation part: **compiler** stack and compiler heap.
-- The compiler stack of the ISQ routine which is pointed hardware main stack pointer (MSP).
-- The compiler heap is not used by OS.
+- There are two compiler allocation part: **compiler stack** and **compiler heap**.
+- The **compiler stack** of the ISR routine which is pointed hardware main stack pointer (MSP).
+- The **compiler heap** is not used by OS.
 ## Dynamic system and user memory
-- There are three arrays for dynamic system and user memory organization: kernel stack, kernel heap and threads heap.
-- The kernel stack contains the stack of the main loop which is pointed hardware program stack pointer (PSP) after its activation.
-- The kernel heap contains all dynamically allocated operating system objects.
-- The threads heap contains memory region of each thread and buffers of file writer objects. The thread memory region contains the thread\`s local stack and the thread\`s local heap.
+- There are three arrays for dynamic system and user memory organization: **kernel stack**, **kernel heap** and **threads heap**.
+- The **kernel stack** contains the stack of the main loop which is pointed hardware program stack pointer (PSP) after its activation.
+- The **kernel heap** contains all dynamically allocated operating system objects.
+- The **threads heap** contains memory region of each thread and buffers of file writer objects. The thread memory region contains the **thread\`s local stack** and the **thread\`s local heap**.
 
 # Memory using
 - The compiler stack should be large enough for all ISR routine. The size of 4 kbytes is good choice for using many IRQ procedures. It is adjusted up in the compiler setups.
