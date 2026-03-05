@@ -9,6 +9,7 @@
 - The **kernel heap** contains all dynamically allocated operating system objects such a semaphore, thread, file writer and atc.
 - The **threads heap** contains **thread local memory** of each thread and **buffers of file writer objects**.
 ## Thread local memory
+- The **thread local mamory** consist of two parts:
 - The **thread\`s local stack** contains the OS thread stack.
 - The **thread\`s local heap** contains all variables dynamically allocated from the thread via API. (This feature is awaiting and now not allowed).
 
