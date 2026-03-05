@@ -6,7 +6,7 @@
 ## Dynamic system and user memory
 - There are three arrays for dynamic system and user memory organization: **kernel stack**, **kernel heap** and **threads heap**.
 - The **kernel stack** contains the stack of the main loop which is pointed hardware program stack pointer (PSP) after its activation.
-- The **kernel heap** contains all dynamically allocated operating system objects.
+- The **kernel heap** contains all dynamically allocated operating system objects such a semaphore, thread, file writer and atc.
 - The **threads heap** contains **thread local memory** of each thread and **buffers of file writer objects**.
 ## Thread local memory
 - The **thread\`s local stack** contains the OS thread stack.
