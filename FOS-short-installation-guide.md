@@ -103,3 +103,4 @@ void USER_FOS_InitAndRun()
 
 ## Start user thread after staring OS
 - Call `API_FOS_CreateThreadDef` and `API_FOS_RunDesc` in any user thread
+- Also it is possible to create and run the thread from main function below the 'RUN_FOS_InitAndRun()'
