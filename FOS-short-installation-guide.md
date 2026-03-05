@@ -34,7 +34,7 @@
 ## Adjusting platfom and compiller depended functions
 There are two files in the `Initialization/Platform` folder:
 - `compiler_macros.h` contains template of compiler dependent macroses. Redefine them if you need.
-- `user_sl_platform.c` contains template of platfomr depended functions. Redefine them.
+- `user_sl_platform.c` contains template of platfomr depended functions. Redefine them if you need.
 
 ## OS setup
 There is `fos_conf.h` file in the `FOS\src` folder. This file contains all OS configurations.
