@@ -77,4 +77,26 @@ typedef struct
 - For the thread local stack the variable `fos.var.thread_desc_list[].dbg` efined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer
 
 # API_FOS_ErrorSet checking
-- If API_FOS_ErrorSet has been called, the error code
+- If `API_FOS_ErrorSet` is called, the **error code** and **error string** are placed into the error struct and then the protection infinity loop is performed.
+- The error structure is below
+```
+// error description
+typedef struct
+{
+	uint32_t    err_code;             // fos_err_enum or user code
+	user_desc_t user_desc;            // user descriptor of the thread where the API_FOS_ErrorSet is called
+	char *ext_str_ptr;
+	char str[FOS_MAX_STR_ERR_LEN];    // error string
+
+} fos_err_t;
+
+// standard intercepted errors
+typedef enum
+{
+	FOS_ERROR_KERNEL_HEAP = 1,
+	FOS_ERROR_THREADS_HEAP,
+	FOS_ERROR_THREADS_STACK,
+	FOS_ERROR_KERNEL_STACK,
+
+} fos_err_enum;
+```
