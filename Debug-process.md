@@ -1,20 +1,10 @@
 # Debug of the heap
 - Heap is a linked list with CRC node head protection.
 - It is possible to debug of using heaps by standard debugging procedure.
-- For the kernel heap debugging the variable `kernel_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
-- For the threads heap debugging the variable `threads_heap` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- For the kernel heap debugging the variable `kernel_heap.dbg` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
+- For the threads heap debugging the variable `threads_heap.dbg` defined in the [fos_heap.c](https://github.com/kuzishchin/FOS/blob/main/src/Mem/fos_heap.c) should be found via watch viewer.
 - The sturucture of the heap is below
 ```
-// heap
-typedef struct
-{
-	dmem_heap_var_t  var;       // variables
-	dmem_heap_set_t  set;       // sets
-	dmem_heap_cset_t cset;      // consta sets
-	dmem_heap_dbg_t  dbg;       // debug
-
-} dmem_heap_t;
-
 // heap debug
 typedef struct
 {
@@ -101,3 +91,19 @@ typedef enum
 } fos_err_enum;
 ```
 - For the error debug the variable `fos.var.error` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer.
+
+# Thread active time debug
+- For the thread active time debug `fos.sheduler.dbg` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer.
+- The thread active time debug struct is below
+```
+// sheduler debug
+typedef struct
+{
+	uint32_t thr_active_per_1s[FOS_MAX_THR_CNT];// thread list active time in ms per 1 sec 
+
+	uint32_t iddle_time_ms_per_1s;              // iddle time in ms per 1 sec
+	uint32_t all_thr_time_ms_per_1s;            // all active thread time in ms per 1 sec
+	uint32_t sys_time_ms_per_1s;                // time in main loop and ISRs in ms per 1 sec
+
+} fos_scheduler_dbg_t;
+```
