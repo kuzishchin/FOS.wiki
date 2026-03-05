@@ -7,8 +7,10 @@
 - There are three arrays for dynamic system and user memory organization: **kernel stack**, **kernel heap** and **threads heap**.
 - The **kernel stack** contains the stack of the main loop which is pointed hardware program stack pointer (PSP) after its activation.
 - The **kernel heap** contains all dynamically allocated operating system objects.
-- The **threads heap** contains memory region of each thread and buffers of file writer objects. The thread memory region contains the **thread\`s local stack** and the **thread\`s local heap**.
+- The **threads heap** contains **thread local memory** of each thread and buffers of file writer objects. The **thread local memory** contains the **thread\`s local stack** and the **thread\`s local heap**.
 ## Thread local memory
+- The **thread\`s local stack** contains the OS thread stack.
+- The **thread\`s local heap** contains all variables dynamically allocated from the thread via API. (This feature is awaiting and now not allowed).
 
 # Memory using
 - The compiler stack should be large enough for all ISR routine. The size of 4 kbytes is good choice for using many IRQ procedures. It is adjusted up in the compiler setups.
