@@ -74,7 +74,7 @@ typedef struct
 } fos_thread_dbg_t;
 ```
 - For the kernel stack debugging the variable `fos.sys_stack_dbg` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer
-- For the thread local stack the variable `fos.var.thread_desc_list[].dbg` efined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer
+- For the thread local stack the variable `fos.var.thread_desc_list[].dbg` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer
 
 # API_FOS_ErrorSet checking
 - If `API_FOS_ErrorSet` is called, the **error code** and **error string** are placed into the error struct and then the protection infinity loop is performed.
@@ -100,3 +100,4 @@ typedef enum
 
 } fos_err_enum;
 ```
+- For the error debug the variable `fos.var.error` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer.
