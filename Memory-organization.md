@@ -1,6 +1,6 @@
 # Greneral information
 ## Compiler memory
-- There are two compiler allocation part: _compiler_ stack and compiler heap.
+- There are two compiler allocation part: **compiler** stack and compiler heap.
 - The compiler stack of the ISQ routine which is pointed hardware main stack pointer (MSP).
 - The compiler heap is not used by OS.
 ## Dynamic system and user memory
