@@ -13,10 +13,10 @@
 - The **thread\`s local heap** contains all variables dynamically allocated from the thread via API. (This feature is awaiting and now not allowed).
 
 # Memory using
-- The compiler stack should be large enough for all ISR routine. The size of 4 kbytes is good choice for using many IRQ procedures. It is adjusted up in the compiler setups.
-- The kernel stack should be large enough for all main loop function. The size of 2 kbytes is good choice for any cases. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
-- The kernel heap stores all the dynamically allocated OS such a semaphore, thread, file writer and atc. The size is 4 kbytes is good for start value which can be adjusted as needed farter. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
-- THe thread heap stores thread memory region (local thread heap and local thread stack) and buffer for file writers. The size is 32 kbytes is good for start value which can be adjusted as needed farter. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
+- The **compiler stack** should be large enough for all ISR routine. The size of **4 kbytes** is good choice for using many IRQ procedures. It is adjusted up in the compiler setups.
+- The **kernel stack** should be large enough for all main loop function. The size of **2 kbytes** is good choice for any cases. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
+- The **kernel heap** stores all the dynamically allocated OS such a semaphore, thread, file writer and atc. The size is **4 kbytes** is good for start value which can be adjusted as needed farter. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
+- The **threads heap** stores **thread local memory** (local thread heap and local thread stack) and buffer for file writers. The size is 32 kbytes is good for start value which can be adjusted as needed farter. It is adjusted up in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h).
 
 # Thread memory region
 - Local thread stack contains the OS thread stack. It`s size is 1 kbite by default. Default value can be adjusted in the OS setups [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h). It is possible redefine the stack size while creatin user thread via API.
