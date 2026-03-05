@@ -22,7 +22,8 @@
 - The interrupt timer handler should have the highest priority level as possible
 
 ### ARM Core setup
-- At Arm-M7 FOS is tested only with ICache feature. DCache is not tested.
+- At Arm-M7 FOS has been tested only with ICache feature. 
+- DCache has not been tested.
 
 ## Copying source files
 - copy libs into the root project folder from https://github.com/kuzishchin/FosSupportLibs.git
