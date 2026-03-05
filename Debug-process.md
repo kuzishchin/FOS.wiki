@@ -45,3 +45,9 @@ typedef struct
 - The addres of the damaged note can be found in the variable `addres_err_part` in the heap debug.
 - Protection infinity loop is performed into the `API_FOS_ErrorSet` function.
 - Heap checking is performd every free/malloc operation or by timer with period `FOS_HEAP_CHECK_PERIOD_MS` defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+
+# Debug of the stack
+- Kernel stack and thread local stack of all the threads have watermark level.
+- All watermarks levels is chacked by timer with period `FOS_STACK_CHECK_PERIOD_MS` defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+- Also here the `FOS_ERROR_STACK_WML` is defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+- If the stack watermark level of any threads becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_THREADS_STACK` and string `Thread stack overflow`
