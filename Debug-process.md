@@ -53,3 +53,24 @@ typedef struct
 - If the stack watermark level of any threads becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_THREADS_STACK` and string `Thread stack overflow`
 - If the kernel stack watermark level becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_KERNEL_STACK` and string `Kernel stack overflow`
 - The default `FOS_ERROR_STACK_WML` is 80%. While debugging the good point is to decrease the `FOS_ERROR_STACK_WML` till to 40-60% and check if no overflow error is occured. Do not forget before release to return this variable to it`s default value (80%).
+- Also it is possible to check the stack watermark levels manually.
+- The structure of the stack checking is below
+```
+// stack debug
+typedef struct
+{
+	uint32_t low_sp;                    // low stack addres
+	uint32_t high_sp;                   // upper stack addres
+	uint32_t stack_size;                // stack size
+
+	uint32_t stack_watermark;           // stack watermark addres
+	uint32_t max_stack_usage_b;         // stack usage in bytes
+	float max_stack_usage_p;            // stack usage in %
+
+	uint32_t ts;                        // timestamp
+
+	stack_err_cbk_t stack_err_cbk;      // error callback
+
+} fos_thread_dbg_t;
+```
+- For the kernel stack debugging the variable `fos.sys_stack_dbg` defined in the [user_fos.c](https://github.com/kuzishchin/FOS/blob/main/src/Kernel/user_fos.c) should be found via watch viewer
