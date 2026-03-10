@@ -38,7 +38,7 @@ typedef struct
 
 # Debug of the stack
 - Kernel stack and thread local stack of all the threads have watermark level.
-- All watermarks levels is chacked by timer with period `FOS_STACK_CHECK_PERIOD_MS` defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+- All watermarks levels are chacked by timer with period `FOS_STACK_CHECK_PERIOD_MS` defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
 - Also here the `FOS_ERROR_STACK_WML` is defined in the [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
 - If the stack watermark level of any threads becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_THREADS_STACK` and string `Thread stack overflow`
 - If the kernel stack watermark level becomes above the `FOS_ERROR_STACK_WML` the `API_FOS_ErrorSet` function is performed with code `FOS_ERROR_KERNEL_STACK` and string `Kernel stack overflow`
