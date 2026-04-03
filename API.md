@@ -243,6 +243,17 @@ typedef struct
 - Returns FOS_FAIL if an error is occured
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+## 2.4 Thread notification API
+### 2.4.1 API_FOS_SentNoteToThread
+- **fos_ret_t API_FOS_SentNoteToThread(user_desc_t desc, fos_note_type_t type, uint32_t note)**
+### 2.4.2 API_FOS_SentNoteToThreadFromISR
+- **fos_ret_t API_FOS_SentNoteToThreadFromISR(user_desc_t desc, fos_note_type_t type, uint32_t note)**
+### 2.4.3 API_FOS_GetThreadNotePtr
+- **fos_thr_note_t\* API_FOS_GetThreadNotePtr()**
+### 2.4.4 API_FOS_ProcSysNote
+- **uint32_t API_FOS_ProcSysNote(fos_thr_note_t\* p)**
+### 2.4.5 API_FOS_GetAndResetUserNote
+- **uint32_t API_FOS_GetAndResetUserNote(fos_thr_note_t\* p)**
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
