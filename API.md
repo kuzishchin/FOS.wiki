@@ -149,7 +149,7 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.14
 ### 2.1.9 API_FOS_RunDescWithArg
-- **fos_ret_t API_FOS_RunDescWithArg(user_desc_t desc, uint8_t* arg_ptr, uint32_t arg_len)**
+- **fos_ret_t API_FOS_RunDescWithArg(user_desc_t desc, uint8_t\* arg_ptr, uint32_t arg_len)**
 - Start the thread with descriptor and with the argument
 - Argument transfers to the thread via its local heap (via copy)
 - Thread-safe, call from the thread or from the main loop
