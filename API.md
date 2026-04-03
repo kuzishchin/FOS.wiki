@@ -246,14 +246,56 @@ typedef struct
 ## 2.4 Thread notification API
 ### 2.4.1 API_FOS_SentNoteToThread
 - **fos_ret_t API_FOS_SentNoteToThread(user_desc_t desc, fos_note_type_t type, uint32_t note)**
+- Sent the note to the thread by user descriptor
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **desc** - user descriptor of the thread
+- **type** - note type
+- **note** - 32 flags in uint32_t to send to the thread
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 ### 2.4.2 API_FOS_SentNoteToThreadFromISR
 - **fos_ret_t API_FOS_SentNoteToThreadFromISR(user_desc_t desc, fos_note_type_t type, uint32_t note)**
+- Sent the note to the thread by user descriptor from ISR
+- Call from interrupts only (call outside the interrupt has some limitations)
+- **desc** - user descriptor of the thread
+- **type** - note type
+- **note** - 32 flags in uint32_t to send to the thread
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 ### 2.4.3 API_FOS_GetThreadNotePtr
 - **fos_thr_note_t\* API_FOS_GetThreadNotePtr()**
+- Get thread note pointer
+- Thread-safe, call from the thread where it is needed to get the note pointer
+- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **Returns** note pointer that contains the flag massages
+- Each thread has one mailbox for the note
+- To get the pointer one must call this function in the corresponding thread
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 ### 2.4.4 API_FOS_ProcSysNote
 - **uint32_t API_FOS_ProcSysNote(fos_thr_note_t\* p)**
+- To proceed system note place this function in while loop conditions of the thread
+- Thread-safe, call from the thread where it is needed to proceed system note
+- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **p** - pointer to the thread note
+- **Returns** 1 if there is no quit system message, otherwise 0
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 ### 2.4.5 API_FOS_GetAndResetUserNote
 - **uint32_t API_FOS_GetAndResetUserNote(fos_thr_note_t\* p)**
+- Get user flag note as uint32_t
+- Thread-safe, call from the thread where it is needed to get user note
+- Returns note as uint32_t
+- This function automatically reset all user flags
+- **p** - pointer to the thread note
+- **Returns** flag note
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
