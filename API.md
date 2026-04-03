@@ -220,8 +220,8 @@ typedef struct
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
-## 3.3 Memory management API
-### 3.1.1 API_FOS_Alloc
+## 2.3 Memory management API
+### 2.3.1 API_FOS_Alloc
 - **void\* API_FOS_Alloc(uint32_t size_bytes)**
 - Allocate memory in the local thread heap
 - Thread-safe, call from the thread where it is needed to allocate memory
@@ -232,7 +232,7 @@ typedef struct
 - Returns NULL if an error is occured
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
-### 3.1.2 API_FOS_Free
+### 2.3.2 API_FOS_Free
 - **fos_ret_t API_FOS_Free(void\* ptr)**
 - Free memory in the local thread heap
 - Thread-safe, call from the thread where it is needed to release memory
