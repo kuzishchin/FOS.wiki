@@ -1,12 +1,15 @@
+# v1.0.4 build 03 18.03.2026 api-1
+* It is impossible to create queue32 with user descriptor above 255.
+
 # v1.0.3 build 02 03.03.2026 api-1
 * Method IsThreadAlive always returns OK on static allocated threads.
-* It is impossible to create queue32 with user descriptor above 255
+* It is impossible to create queue32 with user descriptor above 255.
 
 # v1.0.2 build 03 06.02.2026 api-1
 * Acquiring the counting semaphore by the thread that will be deleating lead to blank release in the case of releasing that semaphore.
 * Acquiring the binary semaphore by the thread that will be deleating lead to blank release in the case of releasing that semaphore.
 * Method IsThreadAlive always returns OK on static allocated threads.
-* It is impossible to create queue32 with user descriptor above 255
+* It is impossible to create queue32 with user descriptor above 255.
 
 # v0.14 built 04.04.2024
 * Not work with optimization at GCC compiller
