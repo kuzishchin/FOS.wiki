@@ -200,7 +200,7 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
-## 2.2 Time menegment API
+## 2.2 Time management API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
 - Yield to another process. MCU returns to kernel mode.
@@ -220,6 +220,29 @@ typedef struct
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
+## 3.3 Memory management API
+### 3.1.1 API_FOS_Alloc
+- **void\* API_FOS_Alloc(uint32_t size_bytes)**
+- Allocate memory in the local thread heap
+- Thread-safe, call from the thread where it is needed to allocate memory
+- Do not call from outside the threads (it has no effect and returns NULL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **size_bytes** - memory length to allocate
+- **Returns** pointer to allocated memory
+- Returns NULL if an error is occured
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 3.1.2 API_FOS_Free
+- **fos_ret_t API_FOS_Free(void\* ptr)**
+- Free memory in the local thread heap
+- Thread-safe, call from the thread where it is needed to release memory
+- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **ptr** - pointer to the memory to release
+- **Returns** execution status
+- Returns FOS_FAIL if an error is occured
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
