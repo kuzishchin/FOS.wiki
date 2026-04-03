@@ -161,8 +161,8 @@ typedef struct
 - FOS__FAIL - if desc is wrong or the thread is not ready to run or argument is not copied
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
-## 2.1.10 API_FOS_GetThreadArgPtr
-- **uint8_t/* API_FOS_GetThreadArgPtr()**
+### 2.1.10 API_FOS_GetThreadArgPtr
+- **uint8_t\* API_FOS_GetThreadArgPtr()**
 - 
 ## 2.2 Time menegment API
 ### 2.2.1 API_FOS_Yield
