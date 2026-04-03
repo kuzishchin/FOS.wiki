@@ -163,7 +163,43 @@ typedef struct
 - Actual from v1.0.5
 ### 2.1.10 API_FOS_GetThreadArgPtr
 - **uint8_t\* API_FOS_GetThreadArgPtr()**
-- 
+- Get the argument in the thread
+- Returns pointer to the argument witch has been transferred via **API_FOS_RunDescWithArg**
+- Returned pointer witch points to the memory in the local thread heap
+- Thread-safe, call from the thread where argument is needed
+- Do not call from outside the threads (it has no effect and returns NULL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **Returns** pointer to the argument
+- Returns NULL if there is no argument
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 2.1.11 API_FOS_GetThreadArgLen
+- **uint32_t API_FOS_GetThreadArgLen()**
+- Get the argument length in the thread
+- Returns length of the argument witch has been transferred via **API_FOS_RunDescWithArg**
+- Returned length of the memory in the local thread heap witch contains the argument
+- Thread-safe, call from the thread where argument is needed
+- Do not call from outside the threads (it has no effect and returns 0)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **Returns** length of the argument
+- Returns 0 if there is no argument
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 2.1.12 API_FOS_CreateAndRunPeriodicallyThread
+- **fos_ret_t API_FOS_CreateAndRunPeriodicallyThread(char\* name_ptr, user_thread_ep_t poll_func, uint8_t priority, uint32_t period_ms, uint32_t cnt, uint32_t start_delay_ms, user_desc_t \*desc)**
+- Create periodically run thread
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **name_ptr**  - name of the thread
+- **poll_func**- pointer to the polling function
+- **priority**  - priority of the thread
+- **period_ms** - poll period in ms, it considers the function code time (period is not dependent from code time)
+- **cnt**       - poll counter (if 0, counter is disabled)
+- **start_delay_ms** - delay before start in ms
+- **desc**      - pointer to save user descriptor (if NULL is not used)
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 ## 2.2 Time menegment API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
