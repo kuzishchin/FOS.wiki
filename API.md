@@ -418,6 +418,32 @@ typedef struct
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2_build_03
+## 3.3 Mutex API
+### 3.3.1 API_FOS_CreateMutex
+- **user_desc_t API_FOS_CreateMutex(uint32_t timeout_ms)**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 3.3.2 API_FOS_DeleteMutex
+- **fos_ret_t API_FOS_DeleteMutex(user_desc_t mutex)**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 3.3.3 API_FOS_MutexTake
+- **fos_ret_t API_FOS_MutexTake(user_desc_t mutex)**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 3.3.4 API_FOS_MutexGive
+- **fos_ret_t API_FOS_MutexGive(user_desc_t mutex)**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+## 3.4 Critical sections
+### 3.4.1 API_FOS_EnterCritical
+- **uint32_t API_FOS_EnterCritical()**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+### 3.4.2 API_FOS_LeaveCritical
+- **void API_FOS_LeaveCritical(uint32_t x)**
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
 # 4. Data transfer API
 ## 4.1 Queue32
 ### 4.1.1 API_FOS_CreateQueue32
