@@ -42,7 +42,7 @@
 - weak function defined in the [Run/fos_run.c](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.c)
 - Actual from v0.10
 #  2. Threads API
-## 2.1 Threads menegment API
+## 2.1 Threads management API
 ### 2.1.1 API_FOS_CreateThread
 - **user_desc_t API_FOS_CreateThread(fos_thread_user_init_t \*user_init)**
 - Create a new thread
@@ -148,6 +148,22 @@ typedef struct
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.14
+### 2.1.9 API_FOS_RunDescWithArg
+- **fos_ret_t API_FOS_RunDescWithArg(user_desc_t desc, uint8_t* arg_ptr, uint32_t arg_len)**
+- Start the thread with descriptor and with the argument
+- Argument transfers to the thread via its local heap (via copy)
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- **desc** - user descriptor of the started thread
+- **arg_ptr** - pointer to argument which send to the thread via local heap
+- **arg_len** - length of the argument
+- **Returns** execution status
+- FOS__FAIL - if desc is wrong or the thread is not ready to run or argument is not copied
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.5
+## 2.1.10 API_FOS_GetThreadArgPtr
+- **uint8_t/* API_FOS_GetThreadArgPtr()**
+- 
 ## 2.2 Time menegment API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
