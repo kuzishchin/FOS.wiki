@@ -421,27 +421,64 @@ typedef struct
 ## 3.3 Mutex API
 ### 3.3.1 API_FOS_CreateMutex
 - **user_desc_t API_FOS_CreateMutex(uint32_t timeout_ms)**
+- Create a simple mutex
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- timeout_ms - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- Returns the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.3.2 API_FOS_DeleteMutex
 - **fos_ret_t API_FOS_DeleteMutex(user_desc_t mutex)**
+- Delete a mutex
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- mutex - the mutex to be deleted
+- Returns execution status
+- FOS__FAIL - if mutex is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.3.3 API_FOS_MutexTake
 - **fos_ret_t API_FOS_MutexTake(user_desc_t mutex)**
+- Acquire mutex
+- Thread-safe, call from the thread that is acquiring mutex
+- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- mutex - user descriptor of the mutex
+- Returns execution status
+- FOS__FAIL - if mutex is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.3.4 API_FOS_MutexGive
 - **fos_ret_t API_FOS_MutexGive(user_desc_t mutex)**
+- Release mutex
+- Thread-safe, call from the thread or from the main loop
+- Do not call from interrupts (it can lead to unpredictable behavior)
+- mutex - user descriptor of the mutex
+- Returns execution status
+- FOS__FAIL - if mutex is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ## 3.4 Critical sections
 ### 3.4.1 API_FOS_EnterCritical
 - **uint32_t API_FOS_EnterCritical()**
-- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Enter the critical section
+- Saves and return current interrupt state and then disable it
+- Use with careful
+- One must use the critical section only for short time operation. Not longer than 10 us.
+- For long time operation use the mutex.
+- Do not use any API function except ISR API function into the critical section.
+- It is allowed to use critical section recurrently
+- It is allowed to use critical section into ISR
+- Enters count must be equal leave counts!!!
+- Return interrupt state
+- Defined in the [API/fos_api.h](ht- tps://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.4.2 API_FOS_LeaveCritical
 - **void API_FOS_LeaveCritical(uint32_t x)**
+- Leave the critical section
+- Restore the interrupt state
+- x - state to restore
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 # 4. Data transfer API
