@@ -472,7 +472,7 @@ typedef struct
 - It is allowed to use critical section into ISR
 - Enters count must be equal leave counts!!!
 - Return interrupt state
-- Defined in the [API/fos_api.h](ht- tps://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.4.2 API_FOS_LeaveCritical
 - **void API_FOS_LeaveCritical(uint32_t x)**
