@@ -1,3 +1,7 @@
+# v1.0.5 build 08 28.04.2026 api-1
+* It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
+* There is might be leakof memory while unsuccessful creating queue32.
+
 # v1.0.4 build 03 18.03.2026 api-1
 * It is impossible to create queue32 with user descriptor above 255.
 
