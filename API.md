@@ -317,7 +317,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 3.1.3 API_FOS_DeleteSemBinary
 - **fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)**
 - Delete a binary semaphore
@@ -356,7 +356,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ## 3.2 Counting semaphores API
 ### 3.2.1 API_FOS_CreateSemCnt
 - **user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)**
@@ -367,7 +367,7 @@ typedef struct
 - **init_cnt** - initial state of the semaphore (if init_cnt > max_cnt Then init_cnt = max_cnt)
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 3.2.2 API_FOS_SemCntSetTimeout
 - **fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms)**
 - Set counting semaphore timeout in ms
@@ -388,7 +388,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 3.2.4 API_FOS_SemCntTake
 - **fos_ret_t API_FOS_SemCntTake(user_desc_t semc)**
 - Acquire counting semaphore
@@ -398,7 +398,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 3.2.5 API_FOS_SemCntGive
 - **fos_ret_t API_FOS_SemCntGive(user_desc_t semc)**
 - Release counting semaphore
@@ -408,7 +408,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 3.2.6 API_FOS_SemCntGiveFromISR
 - **fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)**
 - Release binary semaphore for ISR
@@ -417,7 +417,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ## 3.3 Mutex API
 ### 3.3.1 API_FOS_CreateMutex
 - **user_desc_t API_FOS_CreateMutex(uint32_t timeout_ms)**
@@ -493,7 +493,7 @@ typedef struct
 - **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 4.1.2 API_FOS_DeleteQueue32
 - **fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)**
 - Delete a queue32 for uint32_t data
@@ -503,7 +503,7 @@ typedef struct
 - **Returns** execution status
 - FOS__FAIL - if que is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 4.1.3 API_FOS_Queue32ReadData
 - **fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t\* data_ptr, fos_queue_sw_t blocking_mode_sw)**
 - Read data from a queue32 for uint32_t data
@@ -526,7 +526,7 @@ typedef struct
 - **Returns** execution status
 FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 ### 4.1.5 API_FOS_Queue32WriteDataFromISR
 - **fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data from ISR
@@ -536,7 +536,7 @@ FOS__FAIL - if no data is written to the queue
 - **Returns** execution status
 - FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
-- Actual from v1.0.2_build_03
+- Actual from v1.0.2
 # 5. Log API
 ### 5.1 API_FOS_ErrorSet
 - **void API_FOS_ErrorSet(uint32_t err_code, char\* err_string)**
