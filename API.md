@@ -200,6 +200,10 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+### 2.1.13 API_FOS_CreateThreadDefA
+- **user_desc_t API_FOS_CreateThreadDefA(char\* name_ptr, user_thread_ep_wa_t ep_wa, uint8_t priority)**
+### 2.1.14 API_FOS_CreateThreadDynA
+- **user_desc_t API_FOS_CreateThreadDynA(char\* name_ptr, user_thread_ep_wa_t ep_wa, uint8_t priority)**
 ## 2.2 Time management API
 ### 2.2.1 API_FOS_Yield
 - **void API_FOS_Yield()**
