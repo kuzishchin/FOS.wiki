@@ -561,6 +561,8 @@ FOS__FAIL - if no data is written to the queue
 - **fos_ret_t API_FOS_LogDataFromISR(char \*str, fos_log_type_t type)**
 ### 5.4 API_FOS_GetLogWriterPtr
 - **fwriter_t\* API_FOS_GetLogWriterPtr()**
+### 5.5 API_FOS_GetVersion
+- **char\* API_FOS_GetVersion()**
 # 6. File system API
 ## 6.1 General
 ### 6.1.1 API_File_Mount
