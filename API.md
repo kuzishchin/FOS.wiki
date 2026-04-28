@@ -300,6 +300,10 @@ typedef struct
 - **Returns** flag note
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+### 2.4.6 API_FOS_Wait
+- **fos_ret_t API_FOS_Wait(uint32_t time)**
+### 2.4.7 API_FOS_GetWaitingStatus
+- **uint8_t API_FOS_GetWaitingStatus(fos_thr_note_t\* p)**
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
