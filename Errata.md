@@ -2,7 +2,7 @@
 
 # v1.0.6 build 08 28.04.2026 api-1
 
-# v1.0.5 build 07 04.03.2026 api-1
+# v1.0.5 build 07 03.04.2026 api-1
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 * There is might be leakof memory while unsuccessful creating queue32.
 
