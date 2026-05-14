@@ -1,4 +1,8 @@
-# v1.0.5 build 08 28.04.2026 api-1
+# v1.0.7 build 10 08.05.2026 api-1.1
+
+# v1.0.6 build 08 28.04.2026 api-1
+
+# v1.0.5 build 07 04.03.2026 api-1
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 * There is might be leakof memory while unsuccessful creating queue32.
 
@@ -21,13 +25,13 @@
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 * There is might be leakof memory while unsuccessful creating queue32.
 
-# v0.14 built 04.04.2024
+# v0.14 build 04.04.2024
 * Not work with optimization at GCC compiller
 * Acquiring the binary semaphore by the thread that will be deleating lead to blank release in the case of releasing that semaphore.
 * Method IsThreadAlive always returns OK on static allocated threads.
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 
-# v0.13 built 18.03.24
+# v0.13 build 18.03.2024
 * Not work with optimization at GCC compiller
 * Acquiring the binary semaphore by the thread that will be deleating lead to blank release in the case of releasing that semaphore.
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
