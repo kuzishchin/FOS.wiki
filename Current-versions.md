@@ -1,4 +1,4 @@
-- [v1.0.7 build 10 08.05.2026 api-1.1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.7_build_10) **PRE RELEASE** work with [FosSupportLibs v1.0.5](https://github.com/kuzishchin/FosSupportLibs/releases/tag/v1.0.5)
+- [v1.0.7 build 14 08.06.2026 api-1.1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.7_build_14) **PRE RELEASE** work with [FosSupportLibs v1.0.7](https://github.com/kuzishchin/FosSupportLibs/releases/tag/v1.0.7)
 - [v1.0.6 build 08 28.04.2026 api-1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.6_build_08) **LAST STABLE RELEASE** work with [FosSupportLibs v1.0.5](https://github.com/kuzishchin/FosSupportLibs/releases/tag/v1.0.5)
 - [v1.0.5 build 07 03.04.2026 api-1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.5_build_07) **STABLE RELEASE** work with [FosSupportLibs v1.0.5](https://github.com/kuzishchin/FosSupportLibs/releases/tag/v1.0.5)
 - [v1.0.4 build 03 18.03.2026 api-1](https://github.com/kuzishchin/FOS/releases/tag/v1.0.4_build_03) **STABLE RELEASE** work with [FosSupportLibs v1.0.2](https://github.com/kuzishchin/FosSupportLibs/releases/tag/v1.0.2)
