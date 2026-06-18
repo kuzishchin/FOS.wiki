@@ -47,18 +47,18 @@
 - **user_desc_t API_FOS_CreateThread(fos_thread_user_init_t \*user_init)**
 - Create a new thread
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **user_init** - pointer to the settings for created thread
 ```
 // user defined thread initialization
 typedef struct
 {
-	char            *name_ptr;         // pointer to the name of the thread
-	user_thread_ep_t user_thread_ep;   // thread entry point
-	uint32_t         stack_size;       // thread stack size
-	uint32_t         heap_size;        // thread heap size
-	uint8_t          priotity;         // thread priority (0 - the highest, 1 - lower than 0, etc.)
-	fos_thr_alloc_t  alloc_type;       // thread allocation type
+	char            *name_ptr;              // pointer to the name of the thread
+	user_thread_ep_t    user_thread_ep;     // thread entry point
+	user_thread_ep_wa_t user_thread_ep_wa;  // thread entry point with arguments
+	uint32_t         stack_size;            // thread stack size
+	uint32_t         heap_size;             // thread heap size
+	uint8_t          priority;              // thread priority (0 - the highest, 1 - lower than 0, etc.)
+	fos_thr_alloc_t  alloc_type;            // thread allocation type
 
 } fos_thread_user_init_t;
 ```
@@ -70,7 +70,6 @@ typedef struct
 - **user_desc_t API_FOS_CreateThreadDef(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and auto allocation
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **name_ptr** - pointer to the name of the thread
 - **ep**       - user thread entry point
 - **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
@@ -83,7 +82,6 @@ typedef struct
 - **user_desc_t API_FOS_CreateThreadDyn(char\* name_ptr, user_thread_ep_t ep, uint8_t priority)**
 - Create a new thread with default heap, stack settings and dynamic allocation
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **name_ptr** - pointer to the name of the thread
 - **ep**       - user thread entry point
 - **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
@@ -96,10 +94,8 @@ typedef struct
 - **fos_ret_t API_FOS_RunDesc(user_desc_t desc)**
 - Start the thread with descriptor
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **desc** - user descriptor of the started thread
 - **Returns** execution status
-- FOS__FAIL - if desc is wrong or the thread is not ready to run
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
@@ -107,10 +103,8 @@ typedef struct
 - **fos_ret_t API_FOS_Terminate(uint8_t terminate_code)**
 - Terminate the current thread. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
-- Do not call from outside the threads
 - **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
 - **Returns** execution status
-- Always returns FOS__OK under normal operation
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
@@ -118,11 +112,9 @@ typedef struct
 - **fos_ret_t API_FOS_TerminateDesc(user_desc_t desc, uint8_t terminate_code)**
 - Terminate the thread with the specified descriptor. MCU returns to kernel mode.
 - Thread-safe, call from the thread intended for termination
-- Do not call from interrupts
 - **desc** - descriptor of the thread being terminated
 - **terminate_code** - termination code, describes the termination result (0 - successful termination, >0 - user defined any error code)
 - **Returns** execution status
-- FOS__FAIL - if desc is wrong or the thread is not redy to terminate
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
@@ -130,35 +122,39 @@ typedef struct
 - **fos_ret_t API_FOS_IsThreadAlive(user_desc_t desc)**
 - This method check if the thread is alive
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **desc** - descriptor of the checked thread
 - **Returns** thread status
 - FOS__OK - is alive
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.14
-### 2.1.8 API_FOS_Join
+### 2.1.8a API_FOS_Join (DEPRECATED)
 - **fos_ret_t API_FOS_Join(user_desc_t desc)**
 - Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
 - Thread-safe, call from the thread
-- Do not call from outside the threads
 - **desc** - descriptor to the being terminated thread
 - **Returns** execution status
-- FOS__FAIL - if desc is wrong
 - See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.14
+- Deprecated from v1.0.7: arguments are changed
+### 2.1.8b API_FOS_Join 
+- **fos_ret_t API_FOS_Join(user_desc_t desc, uint32_t timeout_ms)**
+- Blocking current thread till desc thread is terminated. MCU returns to kernel mode.
+- Thread-safe, call from the thread
+- **desc** - descriptor to the being terminated thread
+- **timeout_ms** - timeout in ms
+- **Returns** execution status
+- Actual from v1.0.7
 ### 2.1.9 API_FOS_RunDescWithArg
 - **fos_ret_t API_FOS_RunDescWithArg(user_desc_t desc, uint8_t\* arg_ptr, uint32_t arg_len)**
 - Start the thread with descriptor and with the argument
 - Argument transfers to the thread via its local heap (via copy)
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **desc** - user descriptor of the started thread
 - **arg_ptr** - pointer to argument which send to the thread via local heap
 - **arg_len** - length of the argument
 - **Returns** execution status
-- FOS__FAIL - if desc is wrong or the thread is not ready to run or argument is not copied
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 2.1.10 API_FOS_GetThreadArgPtr
@@ -167,8 +163,6 @@ typedef struct
 - Returns pointer to the argument witch has been transferred via **API_FOS_RunDescWithArg**
 - Returned pointer witch points to the memory in the local thread heap
 - Thread-safe, call from the thread where argument is needed
-- Do not call from outside the threads (it has no effect and returns NULL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **Returns** pointer to the argument
 - Returns NULL if there is no argument
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
@@ -179,8 +173,6 @@ typedef struct
 - Returns length of the argument witch has been transferred via **API_FOS_RunDescWithArg**
 - Returned length of the memory in the local thread heap witch contains the argument
 - Thread-safe, call from the thread where argument is needed
-- Do not call from outside the threads (it has no effect and returns 0)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **Returns** length of the argument
 - Returns 0 if there is no argument
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
@@ -202,25 +194,51 @@ typedef struct
 - Actual from v1.0.5
 ### 2.1.13 API_FOS_CreateThreadDefA
 - **user_desc_t API_FOS_CreateThreadDefA(char\* name_ptr, user_thread_ep_wa_t ep_wa, uint8_t priority)**
+- Create a new thread with default heap, stack settings, auto allocation and arguments
+- Thread-safe, call from the thread or from the main loop
+- **name_ptr** - pointer to the name of the thread
+- **ep_wa**       - entry point at the function with arguments
+- **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
+- **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
+- See def heap and stack size in [fos_conf.h](https://github.com/kuzishchin/FOS/blob/main/src/fos_conf.h)
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.6
 ### 2.1.14 API_FOS_CreateThreadDynA
 - **user_desc_t API_FOS_CreateThreadDynA(char\* name_ptr, user_thread_ep_wa_t ep_wa, uint8_t priority)**
+- Create a new thread with default heap, stack settings, dynamic allocation and arguments
+- Thread-safe, call from the thread or from the main loop
+- **name_ptr** - pointer to the name of the thread
+- **ep_wa**       - entry point at the function with arguments
+- **priority** - priority of the thread (0 - the highest, 1 - lower than 0, etc.)
+- **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
+- See def heap and stack size in fos_conf.h
+- See [Thread lifecycle](https://github.com/kuzishchin/FOS/wiki/Thread-lifecycle)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.6
 ## 2.2 Time management API
-### 2.2.1 API_FOS_Yield
+### 2.2.1a API_FOS_Yield (DEPRECATED)
 - **void API_FOS_Yield()**
 - Yield to another process. MCU returns to kernel mode.
 - Thread-safe, call from the process that yields to another one
-- Do not call from outside the threads
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
+- Deprecated from v1.0.7: ret code is added
+### 2.2.1b API_FOS_Yield
+- **fos_ret_t API_FOS_Yield()**
+- Yield to another process. MCU returns to kernel mode.
+- Thread-safe, call from the process that yields to another one
+- **Returns** execution status
+- See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 2.2.2 API_FOS_Sleep
 - **fos_ret_t API_FOS_Sleep(uint32_t time)**
 - Send current process to sleep. MCU returns to kernel mode.
 - Thread-safe, call from the thread that is sent to sleep
-- Do not call from outside the threads
 - **time** - sleep timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
 - **Returns** execution status
-- Always returns FOS__OK under normal operation
 - See [Thread states](https://github.com/kuzishchin/FOS/wiki/Thread-states)
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
@@ -229,8 +247,6 @@ typedef struct
 - **void\* API_FOS_Alloc(uint32_t size_bytes)**
 - Allocate memory in the local thread heap
 - Thread-safe, call from the thread where it is needed to allocate memory
-- Do not call from outside the threads (it has no effect and returns NULL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **size_bytes** - memory length to allocate
 - **Returns** pointer to allocated memory
 - Returns NULL if an error is occured
@@ -240,11 +256,8 @@ typedef struct
 - **fos_ret_t API_FOS_Free(void\* ptr)**
 - Free memory in the local thread heap
 - Thread-safe, call from the thread where it is needed to release memory
-- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **ptr** - pointer to the memory to release
 - **Returns** execution status
-- Returns FOS_FAIL if an error is occured
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ## 2.4 Thread notification API
@@ -252,14 +265,14 @@ typedef struct
 - **fos_ret_t API_FOS_SentNoteToThread(user_desc_t desc, fos_note_type_t type, uint32_t note)**
 - Sent the note to the thread by user descriptor
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **desc** - user descriptor of the thread
 - **type** - note type
 - **note** - 32 flags in uint32_t to send to the thread
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
-### 2.4.2 API_FOS_SentNoteToThreadFromISR
+- Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 2.4.2 API_FOS_SentNoteToThreadFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_SentNoteToThreadFromISR(user_desc_t desc, fos_note_type_t type, uint32_t note)**
 - Sent the note to the thread by user descriptor from ISR
 - Call from interrupts only (call outside the interrupt has some limitations)
@@ -269,12 +282,11 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+- Deprecated from v1.0.7: function is replaced by API_FOS_SentNoteToThread
 ### 2.4.3 API_FOS_GetThreadNotePtr
 - **fos_thr_note_t\* API_FOS_GetThreadNotePtr()**
 - Get thread note pointer
 - Thread-safe, call from the thread where it is needed to get the note pointer
-- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **Returns** note pointer that contains the flag massages
 - Each thread has one mailbox for the note
 - To get the pointer one must call this function in the corresponding thread
@@ -284,8 +296,6 @@ typedef struct
 - **uint32_t API_FOS_ProcSysNote(fos_thr_note_t\* p)**
 - To proceed system note place this function in while loop conditions of the thread
 - Thread-safe, call from the thread where it is needed to proceed system note
-- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
 - **p** - pointer to the thread note
 - **Returns** 1 if there is no quit system message, otherwise 0
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
@@ -302,81 +312,101 @@ typedef struct
 - Actual from v1.0.5
 ### 2.4.6 API_FOS_Wait
 - **fos_ret_t API_FOS_Wait(uint32_t time)**
+-  Get wait status
+- Thread-safe, call from the thread where it is needed to know the note status
+- The note status clears automatically when API_FOS_Wait is called
+- The note status is set if there is any note (status yells the type of note)
+- In the case of timeout the status is 0
+- So it is possible to differ timeout while API_FOS_Wait
+-  **time** - wait timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
+- **Returns** - note status
+- Actual from v1.0.6
 ### 2.4.7 API_FOS_GetWaitingStatus
 - **uint8_t API_FOS_GetWaitingStatus(fos_thr_note_t\* p)**
+-  Get wait status
+- Thread-safe, call from the thread where it is needed to know the note status
+- The note status clears automatically when API_FOS_Wait is called
+- The note status is set if there is any note (status yells the type of note)
+- In the case of timeout the status is 0
+- So it is possible to differ timeout while API_FOS_Wait
+- **Returns** - note status
+- Actual from v1.0.6
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
 - **user_desc_t API_FOS_CreateSemBinary(fos_semb_state_t init_state)**
 - Create a binary semaphore
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **init_state** - initial state of the semaphore
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
-### 3.1.2 API_FOS_SemBinarySetTimeout
+### 3.1.2 API_FOS_SemBinarySetTimeout (DEPRECATED)
 - **fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)**
 - Set binary semaphore timeout in ms
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **semb**       - a binaty semaphore
 - **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
 - **Returns** execution status
-- FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: timeout of the semaphore is not global now
 ### 3.1.3 API_FOS_DeleteSemBinary
 - **fos_ret_t API_FOS_DeleteSemBinary(user_desc_t semb)**
 - Delete a binary semaphore
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **semb** - a binary semaphore to be deleted
 - **Returns** execution status
-- FOS__FAIL - if semb is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.14
-### 3.1.4 API_FOS_SemBinaryTake
+### 3.1.4a API_FOS_SemBinaryTake (DEPRECATED)
 - **fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb)**
 - Acquire binary semaphore
 - Thread-safe, call from the thread that is acquiring semaphore
 - Do not call from outside the threads
 - **semb** - binary semaphore user descriptor
 - **Returns** execution status
-- FOS__FAIL - if semb is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
+- Deprecated from v1.0.7: arguments are changed
+### 3.1.4b API_FOS_SemBinaryTake
+- **fos_ret_t API_FOS_SemBinaryTake(user_desc_t semb, uint32_t timeout_ms)**
+- Acquire binary semaphore
+- Thread-safe, call from the thread, from the main loop and the ISR (main loop and ISR only in no blocking mode)
+- **semb** - binary semaphore user descriptor
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 3.1.5 API_FOS_SemBinaryGive
 - **fos_ret_t API_FOS_SemBinaryGive(user_desc_t semb)**
 - Release binary semaphore
-- Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
+- Thread-safe, call from the thread, from the main loop and the ISR
 - **semb** - binary semaphore user descriptor
 - **Returns** execution status
-- FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v0.10
-### 3.1.6 API_FOS_SemBinaryGiveFromISR
+- Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 3.1.6 API_FOS_SemBinaryGiveFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_SemBinaryGiveFromISR(user_desc_t semb)**
 - Release binary semaphore for ISR
 - Call from interrupts only
 - **semb** - binary semaphore user descriptor
 - **Returns** execution status
-- FOS__FAIL - if semb is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: replaced by API_FOS_SemBinaryGive
 ## 3.2 Counting semaphores API
 ### 3.2.1 API_FOS_CreateSemCnt
 - **user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)**
 - Create a counting semaphore
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **max_cnt**  - max count
 - **init_cnt** - initial state of the semaphore (if init_cnt > max_cnt Then init_cnt = max_cnt)
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
-### 3.2.2 API_FOS_SemCntSetTimeout
+### 3.2.2 API_FOS_SemCntSetTimeout (DEPRECATED)
 - **fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms)**
 - Set counting semaphore timeout in ms
 - Thread-safe, call from the thread or from the main loop
@@ -384,40 +414,46 @@ typedef struct
 - **semc**       - a semaphore
 - **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
 - **Returns** execution status
-- FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2_build_03
+- Deprecated from v1.0.7: timeout of the semaphore is not global now
 ### 3.2.3 API_FOS_DeleteSemCnt
 - **fos_ret_t API_FOS_DeleteSemCnt(user_desc_t semc)**
 - Delete a counting semaphore
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **semc** - a semaphore to be deleted
 - **Returns** execution status
-- FOS__FAIL - if semc is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
-### 3.2.4 API_FOS_SemCntTake
+### 3.2.4a API_FOS_SemCntTake (DEPRECTAED)
 - **fos_ret_t API_FOS_SemCntTake(user_desc_t semc)**
 - Acquire counting semaphore
 - Thread-safe, call from the thread that is acquiring semaphore
 - Do not call from outside the threads
 - **semc** - binary semaphore user descriptor
 - **Returns** execution status
-- FOS__FAIL - if semc is wrong or timeout is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: arguments are changed
+### 3.2.4b API_FOS_SemCntTake
+- **fos_ret_t API_FOS_SemCntTake(user_desc_t semc, uint32_t timeout_ms)**
+- Acquire counting semaphore
+- Thread-safe, call from the thread that is acquiring semaphore
+- **semc** - binary semaphore user descriptor
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 3.2.5 API_FOS_SemCntGive
 - **fos_ret_t API_FOS_SemCntGive(user_desc_t semc)**
 - Release counting semaphore
-- Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
+- Thread-safe, call from the thread, from the main loop and the ISR
 - **semc** - binary semaphore user descriptor
 - **Returns** execution status
-- FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
-### 3.2.6 API_FOS_SemCntGiveFromISR
+- Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 3.2.6 API_FOS_SemCntGiveFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)**
 - Release binary semaphore for ISR
 - Call from interrupts only
@@ -426,45 +462,49 @@ typedef struct
 - FOS__FAIL - if semc is wrong
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: replaced by API_FOS_SemCntGive
 ## 3.3 Mutex API
-### 3.3.1 API_FOS_CreateMutex
+### 3.3.1a API_FOS_CreateMutex (DEPRECATED)
 - **user_desc_t API_FOS_CreateMutex(uint32_t timeout_ms)**
 - Create a simple mutex
 - Thread-safe, call from the thread or from the main loop
 - Do not call from interrupts (it can lead to unpredictable behavior)
-- timeout_ms - timeout in ms, to disable set into 0 or FOS_INF_TIME
-- Returns the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+- Deprecated from v1.0.7: arguments are changed
+## 3.3 Mutex API
+### 3.3.1b API_FOS_CreateMutex
+- **user_desc_t API_FOS_CreateMutex(fos_mutex_attr_t \*attr)**
+- Create a simple mutex
+- Thread-safe, call from the thread or from the main loop
+- **attr**       - attributes pointer (if NULL then default parameters are used)
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 3.3.2 API_FOS_DeleteMutex
 - **fos_ret_t API_FOS_DeleteMutex(user_desc_t mutex)**
 - Delete a mutex
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts (it can lead to unpredictable behavior)
-- mutex - the mutex to be deleted
+- **mutex** - the mutex to be deleted
 - Returns execution status
-- FOS__FAIL - if mutex is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.3.3 API_FOS_MutexTake
 - **fos_ret_t API_FOS_MutexTake(user_desc_t mutex)**
 - Acquire mutex
 - Thread-safe, call from the thread that is acquiring mutex
-- Do not call from outside the threads (it has no effect and returns FOS_FAIL)
-- Do not call from interrupts (it can lead to unpredictable behavior)
-- mutex - user descriptor of the mutex
-- Returns execution status
-- FOS__FAIL - if mutex is wrong or timeout is occurred
+- **mutex** - user descriptor of the mutex
+- **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ### 3.3.4 API_FOS_MutexGive
 - **fos_ret_t API_FOS_MutexGive(user_desc_t mutex)**
 - Release mutex
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts (it can lead to unpredictable behavior)
-- mutex - user descriptor of the mutex
-- Returns execution status
-- FOS__FAIL - if mutex is wrong
+- **mutex** - user descriptor of the mutex
+- **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 ## 3.4 Critical sections
@@ -491,7 +531,7 @@ typedef struct
 - Actual from v1.0.5
 # 4. Data transfer API
 ## 4.1 Queue32
-### 4.1.1 API_FOS_CreateQueue32
+### 4.1.1a API_FOS_CreateQueue32 (DEPRECATED)
 - **user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_mode_t mode, uint32_t timeout_ms)**
 - Create a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
@@ -502,6 +542,15 @@ typedef struct
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: arguments are changed
+### 4.1.1b API_FOS_CreateQueue32
+- **user_desc_t API_FOS_CreateQueue32(uint16_t size, fos_queue_attr_t \*attr)**
+- Create a queue32 for uint32_t data
+- Thread-safe, call from the thread or from the main loop
+- **attr**       - attributes pointer (if NULL then default parameters are used)
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 4.1.2 API_FOS_DeleteQueue32
 - **fos_ret_t API_FOS_DeleteQueue32(user_desc_t que)**
 - Delete a queue32 for uint32_t data
@@ -512,11 +561,10 @@ typedef struct
 - FOS__FAIL - if que is wrong or error while deleting is occurred
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
-### 4.1.3 API_FOS_Queue32ReadData
+### 4.1.3a API_FOS_Queue32ReadData (DEPRECATED)
 - **fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t\* data_ptr, fos_queue_sw_t blocking_mode_sw)**
 - Read data from a queue32 for uint32_t data
 - Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
 - **que**      - a queue32
 - **data_ptr** - pointer for read data
 - **blocking_mode_sw** - poll or block switch, blocking mode works only in the thread and queue mode is FOS_QUEUE_MODE__POLL_AND_BLOCK
@@ -524,18 +572,28 @@ typedef struct
 - FOS__FAIL - if no data is read from the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2_build_03
+- Deprecated from v1.0.7: arguments are changed
+### 4.1.3b API_FOS_Queue32ReadData
+- **fos_ret_t API_FOS_Queue32ReadData(user_desc_t que, uint32_t\* data_ptr, uint32_t timeout_ms)**
+- Read data from a queue32 for uint32_t data
+- Thread-safe, call from the thread, from the main loop and the ISR (main loop and ISR only in no blocking mode)
+- **que**      - a queue32
+- **data_ptr** - pointer for read data
+- **timeout_ms** - timeout in ms, to disable set into 0 or FOS_INF_TIME
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 4.1.4 API_FOS_Queue32WriteData
 - **fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data
-- Thread-safe, call from the thread or from the main loop
-- Do not call from interrupts
+- Thread-safe, call from the thread, from the main loop and the ISR
 - **que** - a queue32
 - **data** - data do write in the queue
 - **Returns** execution status
-FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
-### 4.1.5 API_FOS_Queue32WriteDataFromISR
+- Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 4.1.5 API_FOS_Queue32WriteDataFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data from ISR
 - Call from interrupts only (call outside the interrupt has some limitations)
@@ -545,6 +603,7 @@ FOS__FAIL - if no data is written to the queue
 - FOS__FAIL - if no data is written to the queue
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+- Deprecated from v1.0.7: replaced by `API_FOS_Queue32WriteData`
 # 5. Log API
 ### 5.1 API_FOS_ErrorSet
 - **void API_FOS_ErrorSet(uint32_t err_code, char\* err_string)**
@@ -557,12 +616,31 @@ FOS__FAIL - if no data is written to the queue
 - Actual from v0.10
 ### 5.2 API_FOS_LogData
 - **fos_ret_t API_FOS_LogData(char \*str, fos_log_type_t type)**
-### 5.3 API_FOS_LogDataFromISR
+- Log data
+- Thread-safe, call from the thread, from the main loop or ISR
+- **str**  - string to log
+- **type** - type log
+- **Returns** execution status
+- Actual from v1.0.6
+- Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 5.3 API_FOS_LogDataFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_LogDataFromISR(char \*str, fos_log_type_t type)**
+- Log data from ISR
+- Call from interrupts only (call outside the interrupt has some limitations)
+- **str**  - string to log
+- **type** - type log
+- **Returns** execution status
+- Actual from v1.0.6
+- Deprecated from v1.0.7: replaced by `API_FOS_LogData`
 ### 5.4 API_FOS_GetLogWriterPtr
 - **fwriter_t\* API_FOS_GetLogWriterPtr()**
+- Get the file writer pointer
+- Returns the file writer pointer in the thread that serves SD card and FS
+- Actual from v1.0.6
 ### 5.5 API_FOS_GetVersion
 - **char\* API_FOS_GetVersion()**
+-  Get FOS version
+- Actual from v1.0.6
 # 6. File system API
 ## 6.1 General
 ### 6.1.1 API_File_Mount
