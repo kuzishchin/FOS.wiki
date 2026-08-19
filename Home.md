@@ -28,3 +28,5 @@
 5.2. [Versions overview](https://github.com/kuzishchin/FOS/blob/main/Versions.md)
 
 5.3. [Errata](https://github.com/kuzishchin/FOS/wiki/Errata)
+
+5.4. [Hotfixes](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
