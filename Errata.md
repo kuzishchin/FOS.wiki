@@ -2,15 +2,18 @@
 * There may be an error with function ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(); see Hot fix from 19.08.2026 [here](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
 
 # v1.0.6 build 08 28.04.2026 api-1
+* There may be an error with function ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(); see Hot fix from 19.08.2026 [here](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
 
 # v1.0.5 build 07 03.04.2026 api-1
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 * There is might be leakof memory while unsuccessful creating queue32.
+* There may be an error with function ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(); see Hot fix from 19.08.2026 [here](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
 
 # v1.0.4 build 03 18.03.2026 api-1
 * It is impossible to create queue32 with user descriptor above 255.
 * It is impossible to set user descriptor when call `API_FOS_ErrorSet` manually. 
 * There is might be leakof memory while unsuccessful creating queue32.
+* There may be an error with function ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(); see Hot fix from 19.08.2026 [here](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
 
 # v1.0.3 build 02 03.03.2026 api-1
 * Method IsThreadAlive always returns OK on static allocated threads.
