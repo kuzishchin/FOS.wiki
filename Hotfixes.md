@@ -1,1 +1,3 @@
-sd
+### Hot fix from 19.08.2026
+Some compiller version may show compile error or worning related to ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(). If you couchet it you neeed to change next file *Initialization/Platform/compiler_macros.h*. It is needed to add next line in the begin  or end of the file:` void ERROR_PLEASE_IMPLEMENT_THE_CALLBACK();`
+Or you can download this file from [releases](https://github.com/kuzishchin/FOS/releases)
