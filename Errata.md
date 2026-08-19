@@ -1,4 +1,5 @@
 # v1.0.7 build 14 08.06.2026 api-1.1
+* There may be an error with function ERROR_PLEASE_IMPLEMENT_THE_CALLBACK(); see Hot fix from 19.08.2026 [here](https://github.com/kuzishchin/FOS/wiki/Hotfixes)
 
 # v1.0.6 build 08 28.04.2026 api-1
 
