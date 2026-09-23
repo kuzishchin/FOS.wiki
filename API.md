@@ -651,7 +651,7 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.7
-### 4.1.4 API_FOS_Queue32WriteData
+### 4.1.4a API_FOS_Queue32WriteData
 - **fos_ret_t API_FOS_Queue32WriteData(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data
 - Thread-safe, call from the thread, from the main loop and the ISR
@@ -661,6 +661,17 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
 - Function has been changed at v1.0.7: the possibility calling from ISR is added
+### 4.1.4b API_FOS_Queue32WriteDataBM
+- **fos_ret_t API_FOS_Queue32WriteDataBM(user_desc_t que, uint32_t data, uint32_t timeout_ms)**
+- Block mode write data to a queue32 for uint32_t data
+- If the thread try to write into a full queue, it leads to block the thread
+- Thread-safe, call from the thread, from the main loop and the ISR
+- **que** - a queue32
+- **data** - data do write in the queue
+- **timeout_ms** - timeout im ms. If equal '0' then no blocking mode, if equal 'FOS_INF_TIME' then no timeout mode
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.8
 ### 4.1.5 API_FOS_Queue32WriteDataFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_Queue32WriteDataFromISR(user_desc_t que, uint32_t data)**
 - Write data to a queue32 for uint32_t data from ISR
