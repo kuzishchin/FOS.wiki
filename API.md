@@ -494,7 +494,7 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.7
-### 3.2.5 API_FOS_SemCntGive
+### 3.2.5a API_FOS_SemCntGive
 - **fos_ret_t API_FOS_SemCntGive(user_desc_t semc)**
 - Release counting semaphore
 - Thread-safe, call from the thread, from the main loop and the ISR
@@ -503,6 +503,15 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
 - Function has been changed at v1.0.7: the possibility calling from ISR is added
+## 3.2.5b API_FOS_SemCntBMGive
+- **fos_ret_t API_FOS_SemCntBMGive(user_desc_t semc, uint32_t timeout_ms)**
+- Release counting semaphore in blocking mode
+- Thread-safe, call from the thread, from the main loop and the ISR
+- **semc** - binary semaphore user descriptor
+- **timeout_ms** - timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout, if '0' - no blocking mode
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.8
 ### 3.2.6 API_FOS_SemCntGiveFromISR (DEPRECATED)
 - **fos_ret_t API_FOS_SemCntGiveFromISR(user_desc_t semc)**
 - Release binary semaphore for ISR
