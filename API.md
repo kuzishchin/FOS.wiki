@@ -533,7 +533,6 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
 - Deprecated from v1.0.7: arguments are changed
-## 3.3 Mutex API
 ### 3.3.1b API_FOS_CreateMutex
 - **user_desc_t API_FOS_CreateMutex(fos_mutex_attr_t \*attr)**
 - Create a simple mutex
