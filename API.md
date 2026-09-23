@@ -374,6 +374,13 @@ typedef struct
 - Actual from v0.10
 ### 3.1.1b API_FOS_CreateSemBinaryExt
 - **user_desc_t API_FOS_CreateSemBinaryExt(fos_semb_state_t init_state, fos_sem_attr_t\* attr)**
+- Create a binary semaphore
+- Thread-safe, call from the thread or from the main loop
+- **init_state** - initial state of the semaphore
+- **attr** - !!!!!!!!!!
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.8
 ### 3.1.2 API_FOS_SemBinarySetTimeout (DEPRECATED)
 - **fos_ret_t API_FOS_SemBinarySetTimeout(user_desc_t semb, uint32_t timeout_ms)**
 - Set binary semaphore timeout in ms
