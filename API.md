@@ -150,6 +150,7 @@ typedef struct
 - **desc** - descriptor to the being terminated thread
 - **timeout_ms** - timeout in ms
 - **Returns** execution status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.7
 ### 2.1.9 API_FOS_RunDescWithArg
 - **fos_ret_t API_FOS_RunDescWithArg(user_desc_t desc, uint8_t\* arg_ptr, uint32_t arg_len)**
@@ -321,6 +322,7 @@ typedef struct
 - Thread-safe, call from the thread where it is needed to wait the note
 -  **time** - wait timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
 - **Returns** - note status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 ### 2.4.7 API_FOS_GetWaitingStatus
 - **uint8_t API_FOS_GetWaitingStatus(fos_thr_note_t\* p)**
@@ -332,6 +334,7 @@ typedef struct
 - So it is possible to differ timeout while API_FOS_Wait
 - **p** - pointer to the thread note
 - **Returns** - note status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 ## 2.5 Thread priority API
 ### 2.5.1 API_FOS_GetThreadPriority
@@ -340,6 +343,7 @@ typedef struct
 - Thread-safe, call from the thread or from the main loop
 - **ud** - user descriptor of the thread which priority is returned
 - **Returns** the thread priority
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.8
 ### 2.5.2 API_FOS_SetThreadPriority
 - **fos_ret_t API_FOS_SetThreadPriority(user_desc_t ud, uint8_t priority)**
@@ -348,6 +352,7 @@ typedef struct
 - **ud** - user descriptor of the thread which priority is set
 - **priority** - priority is to set
 - **Returns** execution status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.8
 ### 2.5.3 API_FOS_ResetThreadPriority
 - **fos_ret_t API_FOS_ResetThreadPriority(user_desc_t ud)**
@@ -355,6 +360,7 @@ typedef struct
 - Thread-safe, call from the thread or from the main loop
 - **ud** - user descriptor of the thread which priority is reset
 - **Returns** execution status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.8
 # 3. Sync API
 ## 3.1 Binary semaphores API
@@ -648,6 +654,7 @@ typedef struct
 - **str**  - string to log
 - **type** - type log
 - **Returns** execution status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 - Function has been changed at v1.0.7: the possibility calling from ISR is added
 ### 5.3 API_FOS_LogDataFromISR (DEPRECATED)
@@ -657,16 +664,19 @@ typedef struct
 - **str**  - string to log
 - **type** - type log
 - **Returns** execution status
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 - Deprecated from v1.0.7: replaced by `API_FOS_LogData`
 ### 5.4 API_FOS_GetLogWriterPtr
 - **fwriter_t\* API_FOS_GetLogWriterPtr()**
 - Get the file writer pointer
 - Returns the file writer pointer in the thread that serves SD card and FS
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 ### 5.5 API_FOS_GetVersion
 - **char\* API_FOS_GetVersion()**
 -  Get FOS version
+- Defined in the [Run/fos_run.h](https://github.com/kuzishchin/FOS/blob/main/src/Run/fos_run.h)
 - Actual from v1.0.6
 # 6. File system API
 ## 6.1 General
