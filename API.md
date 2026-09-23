@@ -339,6 +339,7 @@ typedef struct
 - Get thread priority
 - Thread-safe, call from the thread or from the main loop
 - **ud** - user descriptor of the thread which priority is returned
+- **Returns** the thread priority
 - Actual from v1.0.8
 ### 2.5.2 API_FOS_SetThreadPriority
 - **fos_ret_t API_FOS_SetThreadPriority(user_desc_t ud, uint8_t priority)**
@@ -346,12 +347,14 @@ typedef struct
 - Thread-safe, call from the thread or from the main loop
 - **ud** - user descriptor of the thread which priority is set
 - **priority** - priority is to set
+- **Returns** execution status
 - Actual from v1.0.8
 ### 2.5.3 API_FOS_ResetThreadPriority
 - **fos_ret_t API_FOS_ResetThreadPriority(user_desc_t ud)**
 - Reset thread priority to the value set while created the thread
 - Thread-safe, call from the thread or from the main loop
 - **ud** - user descriptor of the thread which priority is reset
+- **Returns** execution status
 - Actual from v1.0.8
 # 3. Sync API
 ## 3.1 Binary semaphores API
