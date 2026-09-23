@@ -377,7 +377,7 @@ typedef struct
 - Create a binary semaphore
 - Thread-safe, call from the thread or from the main loop
 - **init_state** - initial state of the semaphore
-- **attr** - !!!!!!!!!!
+- **attr** - pointer to the attributes (if NULL, then no attributes is applied)
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.8
