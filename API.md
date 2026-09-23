@@ -330,6 +330,7 @@ typedef struct
 - The note status is set if there is any note (status yells the type of note)
 - In the case of timeout the status is 0
 - So it is possible to differ timeout while API_FOS_Wait
+- **p** - pointer to the thread note
 - **Returns** - note status
 - Actual from v1.0.6
 ## 2.5 Thread priority API
@@ -337,20 +338,20 @@ typedef struct
 - **uint8_t API_FOS_GetThreadPriority(user_desc_t ud)**
 - Get thread priority
 - Thread-safe, call from the thread or from the main loop
-- ud - user descriptor of the thread which priority is returned
+- **ud** - user descriptor of the thread which priority is returned
 - Actual from v1.0.8
 ### 2.5.2 API_FOS_SetThreadPriority
 - **fos_ret_t API_FOS_SetThreadPriority(user_desc_t ud, uint8_t priority)**
 - Set thread priority
 - Thread-safe, call from the thread or from the main loop
-- ud - user descriptor of the thread which priority is set
-- priority - priority is to set
+- **ud** - user descriptor of the thread which priority is set
+- **priority** - priority is to set
 - Actual from v1.0.8
 ### 2.5.3 API_FOS_ResetThreadPriority
 - **fos_ret_t API_FOS_ResetThreadPriority(user_desc_t ud)**
 - Reset thread priority to the value set while created the thread
 - Thread-safe, call from the thread or from the main loop
-- ud - user descriptor of the thread which priority is reset
+- **ud** - user descriptor of the thread which priority is reset
 - Actual from v1.0.8
 # 3. Sync API
 ## 3.1 Binary semaphores API
