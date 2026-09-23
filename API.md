@@ -332,6 +332,13 @@ typedef struct
 - So it is possible to differ timeout while API_FOS_Wait
 - **Returns** - note status
 - Actual from v1.0.6
+## 2.5 Thread priority API
+### 2.5.1 API_FOS_GetThreadPriority
+- **uint8_t API_FOS_GetThreadPriority(user_desc_t ud)**
+### 2.5.2 API_FOS_SetThreadPriority
+- **fos_ret_t API_FOS_SetThreadPriority(user_desc_t ud, uint8_t priority)**
+### 2.5.3 API_FOS_ResetThreadPriority
+- **fos_ret_t API_FOS_ResetThreadPriority(user_desc_t ud)**
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
