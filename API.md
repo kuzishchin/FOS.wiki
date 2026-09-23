@@ -374,7 +374,7 @@ typedef struct
 - Actual from v0.10
 ### 3.1.1b API_FOS_CreateSemBinaryExt
 - **user_desc_t API_FOS_CreateSemBinaryExt(fos_semb_state_t init_state, fos_sem_attr_t\* attr)**
-- Create a binary semaphore
+- Create a binary semaphore (extended)
 - Thread-safe, call from the thread or from the main loop
 - **init_state** - initial state of the semaphore
 - **attr** - pointer to the attributes (if NULL, then no attributes is applied)
@@ -437,7 +437,7 @@ typedef struct
 - Actual from v1.0.2
 - Deprecated from v1.0.7: replaced by API_FOS_SemBinaryGive
 ## 3.2 Counting semaphores API
-### 3.2.1 API_FOS_CreateSemCnt
+### 3.2.1a API_FOS_CreateSemCnt
 - **user_desc_t API_FOS_CreateSemCnt(uint32_t max_cnt, uint32_t init_cnt)**
 - Create a counting semaphore
 - Thread-safe, call from the thread or from the main loop
@@ -446,6 +446,16 @@ typedef struct
 - **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
+### 3.2.1b API_FOS_CreateSemCntExt
+- **user_desc_t API_FOS_CreateSemCntExt(uint32_t max_cnt, uint32_t init_cnt, fos_sem_attr_t\* attr)**
+- Create a counting semaphore (extended)
+- Thread-safe, call from the thread or from the main loop
+- **max_cnt**  - max count
+- **init_cnt** - initial state of the semaphore (if init_cnt > max_cnt Then init_cnt = max_cnt)
+- **attr**     - pointer to the attributes (if NULL, then no attributes is applied)
+- **Returns** the user descriptor of created object or 'FOS_WRONG_USER_DESC' in case of an error
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.8
 ### 3.2.2 API_FOS_SemCntSetTimeout (DEPRECATED)
 - **fos_ret_t API_FOS_SemCntSetTimeout(user_desc_t semc, uint32_t timeout_ms)**
 - Set counting semaphore timeout in ms
