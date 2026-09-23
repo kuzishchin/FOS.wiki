@@ -503,7 +503,7 @@ typedef struct
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.2
 - Function has been changed at v1.0.7: the possibility calling from ISR is added
-## 3.2.5b API_FOS_SemCntBMGive
+### 3.2.5b API_FOS_SemCntBMGive
 - **fos_ret_t API_FOS_SemCntBMGive(user_desc_t semc, uint32_t timeout_ms)**
 - Release counting semaphore in blocking mode
 - Thread-safe, call from the thread, from the main loop and the ISR
