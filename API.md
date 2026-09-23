@@ -317,12 +317,8 @@ typedef struct
 - Actual from v1.0.5
 ### 2.4.6 API_FOS_Wait
 - **fos_ret_t API_FOS_Wait(uint32_t time)**
--  Get wait status
-- Thread-safe, call from the thread where it is needed to know the note status
-- The note status clears automatically when API_FOS_Wait is called
-- The note status is set if there is any note (status yells the type of note)
-- In the case of timeout the status is 0
-- So it is possible to differ timeout while API_FOS_Wait
+- Send current process to sleep until the note will come
+- Thread-safe, call from the thread where it is needed to wait the note
 -  **time** - wait timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout
 - **Returns** - note status
 - Actual from v1.0.6
