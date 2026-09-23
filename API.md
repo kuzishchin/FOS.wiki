@@ -335,10 +335,16 @@ typedef struct
 ## 2.5 Thread priority API
 ### 2.5.1 API_FOS_GetThreadPriority
 - **uint8_t API_FOS_GetThreadPriority(user_desc_t ud)**
+- Get thread priority
+- Actual from v1.0.8
 ### 2.5.2 API_FOS_SetThreadPriority
 - **fos_ret_t API_FOS_SetThreadPriority(user_desc_t ud, uint8_t priority)**
+- Set thread priority
+- Actual from v1.0.8
 ### 2.5.3 API_FOS_ResetThreadPriority
 - **fos_ret_t API_FOS_ResetThreadPriority(user_desc_t ud)**
+- Reset thread priority to the value set while created the thread
+- Actual from v1.0.8
 # 3. Sync API
 ## 3.1 Binary semaphores API
 ### 3.1.1 API_FOS_CreateSemBinary
