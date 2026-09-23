@@ -550,7 +550,7 @@ typedef struct
 - Returns execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
-### 3.3.3 API_FOS_MutexTake
+### 3.3.3a API_FOS_MutexTake (DEPRECATED)
 - **fos_ret_t API_FOS_MutexTake(user_desc_t mutex)**
 - Acquire mutex
 - Thread-safe, call from the thread that is acquiring mutex
@@ -558,6 +558,16 @@ typedef struct
 - **Returns** execution status
 - Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
 - Actual from v1.0.5
+- Deprecated from v1.0.7: arguments are changed
+### 3.3.3b API_FOS_MutexTake
+- **fos_ret_t API_FOS_MutexTake(user_desc_t mutex, uint32_t timeout_ms)**
+- Acquire mutex
+- Thread-safe, call from the thread that is acquiring mutex
+- **mutex** - user descriptor of the mutex
+- **timeout_ms** - timeout in milliseconds, if 'FOS_INF_TIME' - infinite, no timeout, if '0' is forbidden
+- **Returns** execution status
+- Defined in the [API/fos_api.h](https://github.com/kuzishchin/FOS/blob/main/src/API/fos_api.h)
+- Actual from v1.0.7
 ### 3.3.4 API_FOS_MutexGive
 - **fos_ret_t API_FOS_MutexGive(user_desc_t mutex)**
 - Release mutex
