@@ -60,6 +60,11 @@ typedef struct
 	uint8_t          priority;              // thread priority (0 - the highest, 1 - lower than 0, etc.)
 	fos_thr_alloc_t  alloc_type;            // thread allocation type
 
+	void            *smem_cb;               // pointer to a memory for the control block object
+	uint32_t         smem_cb_size;          // size of provided memory for control block
+	void            *smem_thr;              // pointer to a memory for the stack and heap memory
+	uint32_t         smem_thr_size;         // size of a memory for the stack and heap
+
 } fos_thread_user_init_t;
 ```
 - **Returns** the user descriptor of created thread or 'FOS_WRONG_USER_DESC' in case of an error
