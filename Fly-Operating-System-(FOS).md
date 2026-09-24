@@ -14,7 +14,8 @@ Fly Operating System (FOS) is a Real Time Operating System (RTOS) for Arm based 
 
 ## FOS supports follow compillers:
 - IAR ARM v8.22.1.15700 (with maximum speed optimization exept "Common subexpression elimination" and "Instruction scheduling");
-- GCC v7-2018-q2-update (with optimization);
+- GCC v7-2018-q2-update (with optimization -O3);
+- GCC 10.3-2021.10 (with optimization -O3);
 
 # System requirements
 ## Minimum system requirements
